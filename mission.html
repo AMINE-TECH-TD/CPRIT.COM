@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Contribuer à l’amélioration de la qualité de l’éducation et de la formation à travers des programmes innovants, inclusifs et adaptés aux besoins du marché du travail.">
+<title>Mission | CPRIT</title>
+<link rel="stylesheet" href="styles.css?v=10">
+<style>
+    :root{--green:#064B35;--green2:#087A4B;--green3:#159766;--pale:#EAF4EE;--bg:#F7FAF8}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:#20342b;font-family:Arial,Helvetica,sans-serif;line-height:1.65}
+    a{color:inherit;text-decoration:none}.site-header{background:#fff;border-bottom:1px solid #e1ebe5;position:sticky;top:0;z-index:50}
+    .header-inner{max-width:1180px;margin:auto;padding:12px 22px;display:flex;align-items:center;gap:24px}
+    .brand{display:flex;align-items:center;gap:10px;color:var(--green);font-weight:800;font-size:1.25rem;margin-right:auto}.brand img{width:42px;height:42px;object-fit:contain}
+    .site-nav{display:flex;align-items:center;gap:18px}.site-nav a,.nav-drop-btn{font:600 .94rem Arial;color:var(--green);padding:10px 8px;background:none;border:0;cursor:pointer}
+    .nav-drop,.nav-sub{position:relative}.nav-drop-menu,.nav-sub-menu{display:none;position:absolute;background:#fff;min-width:245px;border:1px solid #e1ebe5;box-shadow:0 12px 28px #1234;border-radius:10px;padding:8px;z-index:60}
+    .nav-drop-menu{top:100%;left:0}.nav-drop:hover>.nav-drop-menu,.nav-drop:focus-within>.nav-drop-menu,.nav-drop.open>.nav-drop-menu{display:block}
+    .nav-drop-menu>a,.nav-sub-btn,.nav-sub-menu>a{display:flex;width:100%;justify-content:space-between;text-align:left;padding:10px 12px;border-radius:7px;color:var(--green);font-size:.92rem}
+    .nav-drop-menu a:hover,.nav-sub-btn:hover{background:var(--pale)}.nav-sub-menu{left:100%;top:0}.nav-sub:hover>.nav-sub-menu,.nav-sub:focus-within>.nav-sub-menu,.nav-sub.open>.nav-sub-menu{display:block}
+    .nav-sub-btn{border:0;background:#fff;font-weight:600;cursor:pointer}.mobile-toggle{display:none;background:var(--green);color:white;border:0;border-radius:7px;padding:8px 12px;font-size:1.2rem}
+    #page-language{border:1px solid #d7e5dc;border-radius:7px;padding:8px;color:var(--green);background:#fff}
+    .page-hero{background:linear-gradient(135deg,var(--green),var(--green2));color:white;padding:62px 22px 56px;text-align:center}
+    .page-hero .eyebrow{font-size:.76rem;letter-spacing:.12em;opacity:.82;font-weight:700}.page-hero h1{font-size:clamp(2rem,5vw,3.1rem);margin:12px auto 8px;line-height:1.15}.hero-lead{font-size:1.12rem;margin:0 auto;max-width:760px;color:#e8f4ed}
+    .content-wrap{max-width:1000px;margin:42px auto;padding:0 22px 54px}.content-card{background:white;border:1px solid #e4eee8;border-radius:16px;padding:clamp(22px,4vw,42px);box-shadow:0 10px 30px #123408}
+    .intro{font-size:1.12rem;color:#345347;margin:0 0 28px}.facts-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.fact,.value-card,.stakeholder-card{padding:20px;border-radius:12px;background:var(--pale);border-left:4px solid var(--green3)}
+    .fact h2,.value-card h2,.stakeholder-card h2{font-size:1.05rem;color:var(--green);margin:0 0 8px}.fact p,.value-card p,.stakeholder-card p{margin:0}
+    .item-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.timeline{position:relative;margin:12px 0 0;padding:0 0 0 24px;border-left:3px solid #b8d8c5}
+    .timeline-item{position:relative;padding:0 0 24px 20px}.timeline-item:before{content:"";position:absolute;left:-32px;top:7px;width:13px;height:13px;border-radius:50%;background:var(--green3);border:3px solid white;box-shadow:0 0 0 2px #b8d8c5}
+    .timeline-item h2{color:var(--green);font-size:1.04rem;margin:0 0 5px}.timeline-item p{margin:0}
+    .back-row{margin-top:22px}.back-link{color:var(--green2);font-weight:700}.site-footer{background:var(--green);color:white;text-align:center;padding:22px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+    [dir=rtl] body{text-align:right}[dir=rtl] .fact,[dir=rtl] .value-card,[dir=rtl] .stakeholder-card{border-left:0;border-right:4px solid var(--green3)}
+    [dir=rtl] .timeline{border-left:0;border-right:3px solid #b8d8c5;padding:0 24px 0 0}[dir=rtl] .timeline-item{padding:0 20px 24px 0}[dir=rtl] .timeline-item:before{left:auto;right:-32px}
+    [dir=rtl] .nav-drop-menu{left:auto;right:0}[dir=rtl] .nav-sub-menu{left:auto;right:100%}
+    @media(max-width:850px){.header-inner{flex-wrap:wrap;gap:10px}.mobile-toggle{display:block}.site-nav{display:none;order:4;width:100%;align-items:stretch;flex-direction:column;gap:0}.site-nav.show{display:flex}.site-nav a,.nav-drop-btn{display:block;width:100%;text-align:left}.nav-drop-menu,.nav-sub-menu{position:static;box-shadow:none;border:0;border-radius:0;padding-left:14px;min-width:0}.nav-drop.open>.nav-drop-menu,.nav-sub.open>.nav-sub-menu{display:block}.nav-sub-menu{display:none}.nav-drop:hover>.nav-drop-menu{display:none}.nav-drop.open>.nav-drop-menu{display:block}.nav-sub:hover>.nav-sub-menu{display:none}.nav-sub.open>.nav-sub-menu{display:block}#page-language{margin-left:auto}.facts-grid,.item-grid{grid-template-columns:1fr}.page-hero{padding:45px 18px}}
+    </style>
+</head>
+<body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="index.html" aria-label="CPRIT"><img src="assets/logo-cprit.png" alt="Logo CPRIT"><span>CPRIT</span></a>
+        <button class="mobile-toggle" type="button" aria-label="Menu" aria-expanded="false" onclick="document.querySelector('.site-nav').classList.toggle('show')">☰</button>
+        <nav class="site-nav" aria-label="Navigation principale">
+          <a href="index.html"><span data-page-i18n="home">Accueil</span></a>
+          <div class="nav-drop">
+            <button type="button" class="nav-drop-btn"><span data-page-i18n="nav">Le CPRIT</span> ▾</button>
+            <div class="nav-drop-menu">
+              <div class="nav-sub">
+                <button type="button" class="nav-sub-btn"><span data-page-i18n="presentation">Présentation</span> <span>›</span></button>
+                <div class="nav-sub-menu">
+                  <a href="identite-institutionnelle.html"><span data-page-i18n="identity">Identité institutionnelle</span></a>
+                  <a href="vision.html"><span data-page-i18n="vision">Vision</span></a>
+                  <a href="mission.html"><span data-page-i18n="mission">Mission</span></a>
+                  <a href="valeurs-fondamentales.html"><span data-page-i18n="values">Valeurs fondamentales</span></a>
+                </div>
+              </div>
+              <div class="nav-sub">
+                <button type="button" class="nav-sub-btn"><span data-page-i18n="history">Notre histoire</span> <span>›</span></button>
+                <div class="nav-sub-menu">
+                  <a href="synthese-chronologique.html"><span data-page-i18n="timeline">Synthèse chronologique</span></a>
+                  <a href="acteurs-fondateurs.html"><span data-page-i18n="actors">Acteurs fondateurs</span></a>
+                  <a href="objectifs-initiaux.html"><span data-page-i18n="objectives">Objectifs initiaux</span></a>
+                </div>
+              </div>
+              <a href="index.html#partenariats"><span data-page-i18n="partners">Partenariats</span></a>
+            </div>
+          </div>
+        </nav>
+        <select id="page-language" aria-label="Language">
+          <option value="fr">Français</option><option value="en">English</option><option value="ar">العربية</option>
+        </select>
+      </div>
+    </header>
+    <main>
+      <section class="page-hero">
+        <div class="eyebrow">CENTRE PÉDAGOGIQUE RÉGIONAL DE L’ICESCO AU TCHAD</div>
+        <h1 data-page-i18n="pageTitle">Mission</h1>
+        <p class="hero-lead" data-page-i18n="lead">Notre engagement</p>
+      </section>
+      <section class="content-wrap">
+        <div class="content-card">
+          <p class="intro" data-page-i18n="intro">Contribuer à l’amélioration de la qualité de l’éducation et de la formation à travers des programmes innovants, inclusifs et adaptés aux besoins du marché du travail.</p>
+          
+        </div>
+        <div class="back-row"><a class="back-link" href="index.html">← <span data-page-i18n="back">Retour à l’accueil du CPRIT</span></a></div>
+      </section>
+    </main>
+    <footer class="site-footer"><strong>CPRIT</strong><span data-page-i18n="footer">Centre Pédagogique Régional de l’ICESCO au Tchad</span></footer>
+    
+<script>
+    const PAGE_TRANSLATIONS = {"pageTitle": {"fr": "Mission", "en": "Mission", "ar": "الرسالة"}, "lead": {"fr": "Notre engagement", "en": "Our commitment", "ar": "التزامنا"}, "intro": {"fr": "Contribuer à l’amélioration de la qualité de l’éducation et de la formation à travers des programmes innovants, inclusifs et adaptés aux besoins du marché du travail.", "en": "Contribute to improving the quality of education and training through innovative, inclusive programmes adapted to labour-market needs.", "ar": "الإسهام في تحسين جودة التعليم والتدريب من خلال برامج مبتكرة وشاملة وملائمة لاحتياجات سوق العمل."}, "back": {"fr": "Retour à l’accueil du CPRIT", "en": "Back to CPRIT homepage", "ar": "العودة إلى الصفحة الرئيسية للمركز"}, "footer": {"fr": "Centre Pédagogique Régional de l’ICESCO au Tchad", "en": "Regional Pedagogical Centre of ICESCO in Chad", "ar": "المركز التربوي الإقليمي للإيسيسكو في تشاد"}, "home": {"fr": "Accueil", "en": "Home", "ar": "الرئيسية"}, "nav": {"fr": "Le CPRIT", "en": "CPRIT", "ar": "المركز"}, "presentation": {"fr": "Présentation", "en": "Overview", "ar": "التعريف"}, "history": {"fr": "Notre histoire", "en": "Our history", "ar": "تاريخنا"}, "partners": {"fr": "Partenariats", "en": "Partnerships", "ar": "الشراكات"}, "identity": {"fr": "Identité institutionnelle", "en": "Institutional identity", "ar": "الهوية المؤسسية"}, "vision": {"fr": "Vision", "en": "Vision", "ar": "الرؤية"}, "mission": {"fr": "Mission", "en": "Mission", "ar": "الرسالة"}, "values": {"fr": "Valeurs fondamentales", "en": "Core values", "ar": "القيم الأساسية"}, "timeline": {"fr": "Synthèse chronologique", "en": "Chronological overview", "ar": "لمحة تاريخية"}, "actors": {"fr": "Acteurs fondateurs", "en": "Founding stakeholders", "ar": "الجهات المؤسسة"}, "objectives": {"fr": "Objectifs initiaux", "en": "Initial objectives", "ar": "الأهداف الأولية"}};
+    function applyPageLanguage(lang){
+      const chosen = PAGE_TRANSLATIONS.pageTitle[lang] ? lang : 'fr';
+      document.documentElement.lang = chosen;
+      document.documentElement.dir = chosen === 'ar' ? 'rtl' : 'ltr';
+      document.querySelectorAll('[data-page-i18n]').forEach(el=>{
+        const key=el.getAttribute('data-page-i18n');
+        if(PAGE_TRANSLATIONS[key] && PAGE_TRANSLATIONS[key][chosen] !== undefined) el.textContent=PAGE_TRANSLATIONS[key][chosen];
+      });
+      const select=document.getElementById('page-language'); if(select) select.value=chosen;
+      try{localStorage.setItem('cprit_language',chosen)}catch(e){}
+    }
+    document.addEventListener('DOMContentLoaded',()=>{
+      let lang='fr'; try{lang=localStorage.getItem('cprit_language')||'fr'}catch(e){}
+      applyPageLanguage(lang);
+      document.getElementById('page-language').addEventListener('change',e=>applyPageLanguage(e.target.value));
+      document.querySelectorAll('.nav-drop-btn').forEach(btn=>btn.addEventListener('click',()=>btn.parentElement.classList.toggle('open')));
+      document.querySelectorAll('.nav-sub-btn').forEach(btn=>btn.addEventListener('click',()=>{
+        const parent=btn.parentElement; parent.parentElement.querySelectorAll('.nav-sub').forEach(el=>{if(el!==parent)el.classList.remove('open')});
+        parent.classList.toggle('open');
+      }));
+      document.addEventListener('click',e=>{if(!e.target.closest('.nav-drop'))document.querySelectorAll('.nav-drop,.nav-sub').forEach(el=>el.classList.remove('open'))});
+    });
+    </script>
+</body></html>
