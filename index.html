@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr" dir="ltr">
 <head>
@@ -13,15 +12,19 @@
 <meta property="og:image" content="assets/images/cprit-principal.jpg">
 <link rel="stylesheet" href="styles.css?v=10">
 </head>
+
 <body>
 
 <header class="header">
   <div class="header-top">
     <a class="brand" href="#accueil">
       <img src="assets/logo-cprit.png" alt="CPRIT">
-      <span class="brand-text"><strong>CPRIT</strong>
-        <small data-i18n="brandSubtitle">Centre pédagogique régional<br>de l'ICESCO au Tchad</small></span>
+      <span class="brand-text">
+        <strong>CPRIT</strong>
+        <small data-i18n="brandSubtitle">Centre pédagogique régional<br>de l'ICESCO au Tchad</small>
+      </span>
     </a>
+
     <div class="header-controls">
       <select id="languageSelect" class="language-select" aria-label="Langue">
         <option value="fr">Français</option>
@@ -128,12 +131,42 @@
       </div>
     </div>
 
-    <!-- RESSOURCES : RAPPORTS D'ACTIVITÉS REMPLACÉ PAR STRATÉGIE 2026-2030 -->
+    <!-- RESSOURCES -->
     <div class="dropdown">
       <button type="button" class="drop-btn" data-i18n="navResources">Ressources</button>
+
       <div class="drop-menu">
         <a href="#publications" data-i18n="navPublications">Publications</a>
-        <a href="strategie-2026-2030.html" data-i18n="navStrategy">Stratégie 2026–2030</a>
+
+        <!-- SOUS-MENU STRATÉGIE 2026-2030 -->
+        <div class="nested-dropdown">
+          <button type="button"
+                  class="nested-btn"
+                  data-i18n="navStrategy"
+                  aria-expanded="false">
+            Stratégie 2026–2030
+            <span class="nested-arrow">›</span>
+          </button>
+
+          <div class="nested-menu">
+            <a href="vision-strategique.html" data-i18n="strategyVisionMenu">
+              Vision et objectif général
+            </a>
+
+            <a href="objectifs-specifiques.html" data-i18n="strategyObjectivesMenu">
+              Objectifs spécifiques
+            </a>
+
+            <a href="axes-strategiques.html" data-i18n="strategyAxesMenu">
+              Axes stratégiques
+            </a>
+
+            <a href="programmes-formation.html" data-i18n="strategyProgramsMenu">
+              Programmes de formation
+            </a>
+          </div>
+        </div>
+
         <a href="#liens" data-i18n="subLinks">Liens utiles</a>
       </div>
     </div>
@@ -150,10 +183,14 @@
 </header>
 
 <main>
+
 <section class="hero" id="accueil">
   <div class="hero-inner">
     <span class="eyebrow" data-i18n="eyebrow">FORMATION • PÉDAGOGIE • EXCELLENCE</span>
-    <h1><span data-i18n="heroTitle">Former les enseignants</span> <em data-i18n="heroTitle2">qui bâtiront l'école de demain.</em></h1>
+    <h1>
+      <span data-i18n="heroTitle">Former les enseignants</span>
+      <em data-i18n="heroTitle2">qui bâtiront l'école de demain.</em>
+    </h1>
     <p data-i18n="heroDescription">Le Centre pédagogique régional de l'ICESCO au Tchad prépare les titulaires du baccalauréat au métier d'enseignant du primaire à travers un parcours professionnel de deux années.</p>
     <div class="actions">
       <a href="inscription.html" class="btn btn-solid" data-i18n="applyButton">Déposer une candidature →</a>
@@ -256,6 +293,7 @@
       <h3 data-i18n="yearOneTitle">Développement des compétences linguistiques</h3>
       <p data-i18n="yearOneDescription">Une année principalement consacrée au renforcement des compétences en français et en arabe, dans le cadre du bilinguisme, avec également un apprentissage de l'anglais conformément à l'orientation décidée par le Conseil du CPRIT.</p>
     </article>
+
     <article class="card featured">
       <div class="num">02</div>
       <span class="tag" data-i18n="yearTwo">DEUXIÈME ANNÉE</span>
@@ -309,18 +347,21 @@
       <p data-i18n="trainerDescription">Publier les cours, partager les supports pédagogiques, organiser les exercices et suivre les résultats.</p>
       <span class="tag" data-i18n="trainerAccess">ACCÈS PROFESSIONNEL</span>
     </article>
+
     <article class="card sm" id="espace-etudiants">
       <div class="num">02</div>
       <h3 data-i18n="studentTitle">Espace Futurs enseignants</h3>
       <p data-i18n="studentDescription">Consulter les leçons, télécharger les documents, effectuer les exercices et suivre sa progression.</p>
       <a href="connexion.html" class="btn btn-solid small" data-i18n="studentLogin">Accéder à mon espace</a>
     </article>
+
     <article class="card sm">
       <div class="num">03</div>
       <h3 data-i18n="onlineTitle">Formation en ligne</h3>
       <p data-i18n="onlineDescription">Accéder à distance aux cours, vidéos, ressources pédagogiques et activités de formation.</p>
       <span class="tag" data-i18n="onlineAccess">APPRENTISSAGE NUMÉRIQUE</span>
     </article>
+
     <article class="card sm ai" id="assistant-ia">
       <img src="assets/images/cprit-robot.png" alt="Assistant IA du CPRIT">
       <h3 data-i18n="aiTitle">Assistant pédagogique IA</h3>
@@ -328,24 +369,28 @@
       <a href="assistant-ia.html" class="btn btn-solid small" data-i18n="aiLink">Découvrir l'assistant →</a>
     </article>
   </div>
+
   <p class="notice" data-i18n="platformNotice">Les espaces pédagogiques sont réservés aux apprenants inscrits et validés ainsi qu'aux formateurs autorisés par le CPRIT.</p>
 </section>
 
-<!-- PUBLICATIONS : LA CARTE RAPPORTS D'ACTIVITÉS EST REMPLACÉE -->
+<!-- PUBLICATIONS -->
 <section class="section alt" id="publications">
   <div class="heading center">
     <span class="label" data-i18n="pubLabel">DOCUMENTATION</span>
     <h2 data-i18n="pubTitle">Ressources et publications pédagogiques</h2>
   </div>
+
   <div class="grid g3">
     <article class="card sm">
       <h3 data-i18n="pubTitle1">Bibliothèque pédagogique</h3>
       <p data-i18n="pubText1">Guides, documents de référence, ressources didactiques et supports de formation.</p>
     </article>
+
     <article class="card sm">
       <h3 data-i18n="pubTitle2">Recherche et innovation</h3>
       <p data-i18n="pubText2">Réflexions, travaux et initiatives consacrés à l'amélioration des pratiques éducatives.</p>
     </article>
+
     <article class="card sm featured">
       <span class="tag">DOCUMENT STRATÉGIQUE</span>
       <h3 data-i18n="strategyTitle">Plan stratégique 2026–2030</h3>
@@ -362,6 +407,7 @@
     <span class="label" data-i18n="partnersLabel">COOPÉRATION</span>
     <h2 data-i18n="partnersTitle">Construire l'avenir par la coopération</h2>
   </div>
+
   <div class="grid g3">
     <article class="card sm"><h3 data-i18n="partner1Title">Coopération avec l'ICESCO</h3><p data-i18n="partner1Text">Une coopération institutionnelle inscrite dans la vocation régionale du Centre et dans la promotion de la qualité de l'éducation.</p></article>
     <article class="card sm"><h3 data-i18n="partner2Title">Institutions éducatives</h3><p data-i18n="partner2Text">Développer les échanges et les collaborations avec les institutions engagées dans la formation et l'amélioration de l'éducation.</p></article>
@@ -383,6 +429,7 @@
     <span class="label" data-i18n="faqLabel">QUESTIONS FRÉQUENTES</span>
     <h2 data-i18n="faqTitle">Vos questions sur le CPRIT</h2>
   </div>
+
   <div class="faq">
     <details class="faq-item"><summary data-i18n="faq1q">Qui peut candidater ?</summary><p data-i18n="faq1a">Les titulaires du baccalauréat qui souhaitent devenir enseignants du primaire.</p></details>
     <details class="faq-item"><summary data-i18n="faq2q">Combien de temps dure la formation ?</summary><p data-i18n="faq2a">Deux années : la première est consacrée aux langues (français, arabe et anglais), la seconde à la formation pédagogique et professionnelle.</p></details>
@@ -407,6 +454,7 @@
       <h2 data-i18n="contactTitle">Le CPRIT à votre écoute</h2>
       <p data-i18n="contactDescription">Pour toute information concernant les admissions, le parcours de formation ou les activités du Centre, notre équipe reste à votre disposition.</p>
     </div>
+
     <div class="card">
       <h3 data-i18n="contactCenter">Centre pédagogique régional de l'ICESCO au Tchad</h3>
       <p>Rue de 30M, Quartier Repo IV, N'Djamena, Tchad — B.P : 4150</p>
@@ -419,22 +467,28 @@
     </div>
   </div>
 </section>
+
 </main>
 
 <footer class="footer">
   <div class="footer-main">
     <div class="brand">
       <img src="assets/logo-cprit.png" alt="CPRIT">
-      <span class="brand-text"><strong>CPRIT</strong><small data-i18n="brandSubtitle">Centre pédagogique régional<br>de l'ICESCO au Tchad</small></span>
+      <span class="brand-text">
+        <strong>CPRIT</strong>
+        <small data-i18n="brandSubtitle">Centre pédagogique régional<br>de l'ICESCO au Tchad</small>
+      </span>
     </div>
     <p data-i18n="footerSlogan">Former aujourd'hui les enseignants qui construiront l'école de demain.</p>
   </div>
+
   <div class="footer-bottom">© <span id="year"></span> CPRIT. <span data-i18n="rights">Tous droits réservés.</span></div>
 </footer>
 
 <a class="fab wa" href="https://wa.me/23566209796" target="_blank" rel="noopener" aria-label="WhatsApp">
   <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
 </a>
+
 <button class="fab top" id="toTop" type="button" aria-label="Retour en haut">
   <svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg>
 </button>
@@ -443,5 +497,6 @@
 <script src="supabase-config.js"></script>
 <script src="translations.js?v=10"></script>
 <script src="script.js?v=10"></script>
+
 </body>
 </html>
