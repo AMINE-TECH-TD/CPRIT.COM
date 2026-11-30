@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr" dir="ltr">
 <head>
@@ -42,13 +43,11 @@
       </div>
     </div>
 
-    <!-- MENU LE CPRIT AVEC SOUS-MENUS À DROITE -->
     <div class="dropdown">
       <button type="button" class="drop-btn" data-i18n="navCenter">Le CPRIT</button>
 
       <div class="drop-menu">
 
-        <!-- PRÉSENTATION -->
         <div class="nested-dropdown">
           <button type="button"
                   class="nested-btn"
@@ -70,7 +69,6 @@
           </div>
         </div>
 
-        <!-- NOTRE HISTOIRE -->
         <div class="nested-dropdown">
           <button type="button"
                   class="nested-btn"
@@ -93,7 +91,6 @@
           </div>
         </div>
 
-        <!-- PARTENARIATS -->
         <a href="#partenariats" data-i18n="navPartners">Partenariats</a>
 
       </div>
@@ -131,11 +128,12 @@
       </div>
     </div>
 
+    <!-- RESSOURCES : RAPPORTS D'ACTIVITÉS REMPLACÉ PAR STRATÉGIE 2026-2030 -->
     <div class="dropdown">
       <button type="button" class="drop-btn" data-i18n="navResources">Ressources</button>
       <div class="drop-menu">
         <a href="#publications" data-i18n="navPublications">Publications</a>
-        <a href="rapport-activites.html" data-i18n="navReports">Rapports d'activités</a>
+        <a href="strategie-2026-2030.html" data-i18n="navStrategy">Stratégie 2026–2030</a>
         <a href="#liens" data-i18n="subLinks">Liens utiles</a>
       </div>
     </div>
@@ -333,15 +331,29 @@
   <p class="notice" data-i18n="platformNotice">Les espaces pédagogiques sont réservés aux apprenants inscrits et validés ainsi qu'aux formateurs autorisés par le CPRIT.</p>
 </section>
 
+<!-- PUBLICATIONS : LA CARTE RAPPORTS D'ACTIVITÉS EST REMPLACÉE -->
 <section class="section alt" id="publications">
   <div class="heading center">
     <span class="label" data-i18n="pubLabel">DOCUMENTATION</span>
     <h2 data-i18n="pubTitle">Ressources et publications pédagogiques</h2>
   </div>
   <div class="grid g3">
-    <article class="card sm"><h3 data-i18n="pubTitle1">Bibliothèque pédagogique</h3><p data-i18n="pubText1">Guides, documents de référence, ressources didactiques et supports de formation.</p></article>
-    <article class="card sm"><h3 data-i18n="pubTitle2">Recherche et innovation</h3><p data-i18n="pubText2">Réflexions, travaux et initiatives consacrés à l'amélioration des pratiques éducatives.</p></article>
-    <article class="card sm"><h3 data-i18n="navReports">Rapports d'activités</h3><p data-i18n="reportsText">Consultez les rapports officiels du CPRIT.</p><a href="rapport-activites.html" class="btn btn-solid small" data-i18n="reportsLink">Lire le rapport 2021–2025 →</a></article>
+    <article class="card sm">
+      <h3 data-i18n="pubTitle1">Bibliothèque pédagogique</h3>
+      <p data-i18n="pubText1">Guides, documents de référence, ressources didactiques et supports de formation.</p>
+    </article>
+    <article class="card sm">
+      <h3 data-i18n="pubTitle2">Recherche et innovation</h3>
+      <p data-i18n="pubText2">Réflexions, travaux et initiatives consacrés à l'amélioration des pratiques éducatives.</p>
+    </article>
+    <article class="card sm featured">
+      <span class="tag">DOCUMENT STRATÉGIQUE</span>
+      <h3 data-i18n="strategyTitle">Plan stratégique 2026–2030</h3>
+      <p data-i18n="strategySubtitle">Les orientations stratégiques du CPRIT pour la période 2025–2030</p>
+      <a href="strategie-2026-2030.html" class="btn btn-solid small">
+        Découvrir la stratégie →
+      </a>
+    </article>
   </div>
 </section>
 
@@ -433,4 +445,3 @@
 <script src="script.js?v=10"></script>
 </body>
 </html>
-
