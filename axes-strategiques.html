@@ -1,196 +1,180 @@
 <!DOCTYPE html>
 <html lang="fr" dir="ltr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#064B35">
-<meta name="description" content="Axes stratégiques du CPRIT pour la période 2026-2030.">
-<title>Axes stratégiques | CPRIT</title>
-<link rel="stylesheet" href="styles.css?v=10">
-<style>
-:root{--green:#064B35;--mid:#087A4B;--light:#159766;--pale:#EAF4EE;--bg:#F7FAF8;--text:#34483C}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}
-.top{background:#fff;border-bottom:1px solid #e2ebe5}
-.topin{max-width:1150px;margin:auto;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
-.brand{font-size:25px;font-weight:800;color:var(--green);text-decoration:none}
-.brand small{display:block;font-size:10px;letter-spacing:1px;color:#718078;margin-top:4px}
-nav{display:flex;gap:17px;align-items:center;flex-wrap:wrap}
-nav a{color:var(--green);text-decoration:none;font-size:14px;font-weight:600}
-nav a:hover{color:var(--light)}
-select{padding:8px;border:1px solid #d7e4db;border-radius:6px;background:white;color:var(--green)}
-.hero{background:linear-gradient(125deg,#064B35,#087A4B);color:white;padding:58px 22px}
-.inner{max-width:1080px;margin:auto}
-.crumb{font-size:13px;color:#d9eee1;margin-bottom:20px}
-.crumb a{color:white;text-decoration:none}
-.tag{display:inline-block;padding:8px 14px;border:1px solid #ffffff55;background:#ffffff18;border-radius:30px;font-size:12px;font-weight:bold;letter-spacing:1px}
-.hero h1{font-size:clamp(30px,5vw,46px);margin:18px 0 12px}
-.hero p{max-width:800px;color:#e4f2e9;line-height:1.8;font-size:17px}
-main{max-width:1080px;margin:auto;padding:48px 22px 65px}
-.section{margin-bottom:42px}
-.section h2{color:var(--green);font-size:27px;margin:0 0 14px}
-.kicker{color:var(--light);font-size:12px;font-weight:800;letter-spacing:1.4px;margin-bottom:9px}
-.section>p{line-height:1.9;color:#526258}
-.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px;margin-top:22px}
-.card{background:#fff;border:1px solid #e1ebe4;border-radius:11px;padding:23px;box-shadow:0 4px 15px #173d2610}
-.num{width:38px;height:38px;border-radius:9px;display:grid;place-items:center;background:var(--pale);color:var(--mid);font-weight:800;margin-bottom:13px}
-.card h3{color:var(--green);font-size:18px;margin:0 0 9px}
-.card p{font-size:14px;line-height:1.8;color:#59695f;margin:0}
-.card ul{padding-left:19px;margin:12px 0 0;color:#59695f;font-size:14px;line-height:1.9}
-.note{background:var(--pale);border-left:5px solid var(--light);padding:23px 25px;border-radius:9px;line-height:1.9}
-.links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
-.links a{background:#fff;border:1px solid #e1ebe4;border-radius:9px;padding:17px;text-decoration:none;color:var(--green);font-weight:bold;line-height:1.5}
-.links a:hover{border-color:var(--light);background:var(--pale)}
-.links small{display:block;color:#68796e;font-weight:normal;margin-bottom:6px}
-footer{background:var(--green);color:#e5f1e9;text-align:center;padding:24px 15px;font-size:13px;line-height:1.8}
-[dir=rtl] body{text-align:right}
-[dir=rtl] .note{border-left:0;border-right:5px solid var(--light)}
-[dir=rtl] .card ul{padding-left:0;padding-right:19px}
-@media(max-width:650px){.cards,.links{grid-template-columns:1fr}.topin{align-items:flex-start}nav{gap:12px}.hero{padding:42px 18px}main{padding:36px 17px}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#064B35">
+  <title>Axes stratégiques | Stratégie 2026–2030 - CPRIT</title>
+
+  <style>
+    :root {
+      --green-dark: #064B35;
+      --green: #087A4B;
+      --green-light: #159766;
+      --background: #F7FAF8;
+      --text: #24352D;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--background);
+      color: var(--text);
+      line-height: 1.8;
+    }
+
+    header {
+      background: var(--green-dark);
+      color: white;
+      padding: 25px 6%;
+    }
+
+    header a {
+      color: white;
+      text-decoration: none;
+    }
+
+    .brand {
+      font-size: 23px;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    .strategy-label {
+      margin-top: 8px;
+      color: #D5EBDD;
+      font-size: 14px;
+    }
+
+    main {
+      width: min(1000px, 92%);
+      margin: 40px auto;
+    }
+
+    .breadcrumb {
+      margin-bottom: 22px;
+      font-size: 14px;
+    }
+
+    .breadcrumb a {
+      color: var(--green);
+      text-decoration: none;
+    }
+
+    .content-card {
+      background: white;
+      padding: 35px;
+      border-radius: 12px;
+      box-shadow: 0 5px 25px rgba(6,75,53,.07);
+      border-top: 5px solid var(--green);
+    }
+
+    h1 {
+      color: var(--green-dark);
+      font-size: clamp(25px, 4vw, 34px);
+      line-height: 1.3;
+      margin-top: 0;
+    }
+
+    .intro {
+      font-size: 17px;
+      margin-bottom: 28px;
+    }
+
+    .axis-list {
+      padding-left: 25px;
+      margin: 0;
+    }
+
+    .axis-list li {
+      padding: 13px 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid #E5EEE8;
+    }
+
+    .axis-list li::marker {
+      color: var(--green);
+    }
+
+    .axis-list strong {
+      color: var(--green-dark);
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px 15px;
+      color: #60756A;
+      font-size: 13px;
+    }
+
+    @media (max-width: 600px) {
+      main { margin: 22px auto; }
+      .content-card { padding: 22px 18px; }
+      .axis-list { padding-left: 20px; }
+    }
+  </style>
 </head>
+
 <body>
-<header class="top">
- <div class="topin">
-  <a class="brand" href="index.html">CPRIT<small>CENTRE PÉDAGOGIQUE RÉGIONAL</small></a>
-  <nav aria-label="Navigation principale">
-   <a href="index.html" data-fr="Accueil" data-en="Home" data-ar="الرئيسية">Accueil</a>
-   <a href="index.html#presentation" data-fr="Le CPRIT" data-en="About CPRIT" data-ar="المركز">Le CPRIT</a>
-   <a href="index.html#formation" data-fr="Formation" data-en="Training" data-ar="التكوين">Formation</a>
-   <a href="index.html#publications" data-fr="Ressources" data-en="Resources" data-ar="الموارد">Ressources</a>
-   <select id="lang" aria-label="Langue"><option value="fr">Français</option><option value="en">English</option><option value="ar">العربية</option></select>
-  </nav>
- </div>
-</header>
 
-<section class="hero">
- <div class="inner">
-  <div class="crumb"><a href="index.html" data-fr="Accueil" data-en="Home" data-ar="الرئيسية">Accueil</a> / <span data-fr="Stratégie 2026–2030" data-en="Strategy 2026–2030" data-ar="استراتيجية 2026–2030">Stratégie 2026–2030</span></div>
-  <span class="tag" data-fr="STRATÉGIE INSTITUTIONNELLE 2026–2030" data-en="INSTITUTIONAL STRATEGY 2026–2030" data-ar="الاستراتيجية المؤسسية 2026–2030">STRATÉGIE INSTITUTIONNELLE 2026–2030</span>
-  <h1 data-fr="Axes stratégiques" data-en="Strategic priorities" data-ar="المحاور الاستراتيجية">Axes stratégiques</h1>
-  <p data-fr="Les grands domaines d’intervention qui structurent l’action du CPRIT et organisent la mise en œuvre de sa stratégie institutionnelle 2026–2030."
-     data-en="The main areas of intervention that structure CPRIT's work and organise the implementation of its 2026–2030 institutional strategy."
-     data-ar="المجالات الرئيسية للتدخل التي تنظم عمل المركز وتؤطر تنفيذ استراتيجيته المؤسسية 2026–2030.">Les grands domaines d’intervention qui structurent l’action du CPRIT et organisent la mise en œuvre de sa stratégie institutionnelle 2026–2030.</p>
- </div>
-</section>
+  <header>
+    <div class="brand">
+      <a href="index.html">CPRIT</a>
+    </div>
+    <div class="strategy-label">Stratégie 2026–2030</div>
+  </header>
 
-<main>
- <section class="section">
-  <div class="kicker" data-fr="01 — CADRE D’ACTION" data-en="01 — FRAMEWORK FOR ACTION" data-ar="01 — إطار العمل">01 — CADRE D’ACTION</div>
-  <h2 data-fr="Une organisation cohérente des interventions" data-en="A coherent organisation of activities" data-ar="تنظيم متكامل للتدخلات">Une organisation cohérente des interventions</h2>
-  <p data-fr="Les axes stratégiques constituent les grands domaines autour desquels seront organisées les interventions du CPRIT durant la période 2026–2030. Ils assurent le lien entre la vision institutionnelle, les objectifs spécifiques et les programmes opérationnels. Chaque axe devra être décliné en activités concrètes, en résultats attendus et en mécanismes de suivi."
-     data-en="The strategic priorities are the main areas around which CPRIT's activities will be organised during 2026–2030. They connect the institutional vision, specific objectives and operational programmes. Each priority should be translated into concrete activities, expected results and monitoring arrangements."
-     data-ar="تمثل المحاور الاستراتيجية المجالات الرئيسية التي ستُنظم حولها تدخلات المركز خلال الفترة 2026–2030. وهي تربط بين الرؤية المؤسسية والأهداف المحددة والبرامج التنفيذية. وينبغي ترجمة كل محور إلى أنشطة ملموسة ونتائج متوقعة وآليات للمتابعة.">Les axes stratégiques constituent les grands domaines autour desquels seront organisées les interventions du CPRIT durant la période 2026–2030. Ils assurent le lien entre la vision institutionnelle, les objectifs spécifiques et les programmes opérationnels. Chaque axe devra être décliné en activités concrètes, en résultats attendus et en mécanismes de suivi.</p>
- </section>
+  <main>
+    <div class="breadcrumb">
+      <a href="index.html">Accueil</a> /
+      <a href="vision-strategique.html">Stratégie 2026–2030</a> /
+      Axes stratégiques
+    </div>
 
- <section class="section">
-  <div class="kicker" data-fr="02 — DOMAINES PRIORITAIRES" data-en="02 — PRIORITY AREAS" data-ar="02 — المجالات ذات الأولوية">02 — DOMAINES PRIORITAIRES</div>
-  <h2 data-fr="Les six axes stratégiques proposés" data-en="The six proposed strategic priorities" data-ar="المحاور الاستراتيجية الستة المقترحة">Les six axes stratégiques proposés</h2>
-  <div class="cards">
-   <article class="card">
-    <div class="num">AXE 1</div>
-    <h3 data-fr="Formation initiale et professionnalisation" data-en="Initial training and professional development" data-ar="التكوين الأساسي والتأهيل المهني">Formation initiale et professionnalisation</h3>
-    <p data-fr="Consolider les parcours de formation initiale et développer les compétences nécessaires à l’exercice des métiers de l’éducation." data-en="Strengthen initial training pathways and develop the skills required for education professions." data-ar="تعزيز مسارات التكوين الأساسي وتنمية الكفاءات اللازمة لممارسة المهن التعليمية.">Consolider les parcours de formation initiale et développer les compétences nécessaires à l’exercice des métiers de l’éducation.</p>
-    <ul>
-     <li data-fr="Actualisation des contenus et des parcours" data-en="Updating curricula and pathways" data-ar="تحديث المضامين والمسارات">Actualisation des contenus et des parcours</li>
-     <li data-fr="Approches pédagogiques et didactiques" data-en="Pedagogical and didactic approaches" data-ar="المقاربات التربوية والتعليمية">Approches pédagogiques et didactiques</li>
-     <li data-fr="Pratique professionnelle et stages" data-en="Professional practice and placements" data-ar="الممارسة المهنية والتدريب الميداني">Pratique professionnelle et stages</li>
-    </ul>
-   </article>
+    <article class="content-card">
+      <h1>2.5 Les piliers d’intervention</h1>
 
-   <article class="card">
-    <div class="num">AXE 2</div>
-    <h3 data-fr="Formation continue et accompagnement pédagogique" data-en="Continuing training and pedagogical support" data-ar="التكوين المستمر والمواكبة التربوية">Formation continue et accompagnement pédagogique</h3>
-    <p data-fr="Accompagner le perfectionnement continu des personnels éducatifs et soutenir l’amélioration de leurs pratiques professionnelles." data-en="Support the ongoing development of education personnel and help improve their professional practices." data-ar="مواكبة التطوير المستمر للعاملين في قطاع التعليم ودعم تحسين ممارساتهم المهنية.">Accompagner le perfectionnement continu des personnels éducatifs et soutenir l’amélioration de leurs pratiques professionnelles.</p>
-    <ul>
-     <li data-fr="Stages, ateliers et sessions de perfectionnement" data-en="Workshops and professional development sessions" data-ar="التدريبات وورش العمل ودورات التطوير">Stages, ateliers et sessions de perfectionnement</li>
-     <li data-fr="Accompagnement et conseil pédagogique" data-en="Pedagogical mentoring and advice" data-ar="المواكبة والاستشارة التربوية">Accompagnement et conseil pédagogique</li>
-     <li data-fr="Échanges de pratiques et communautés professionnelles" data-en="Peer learning and professional communities" data-ar="تبادل الخبرات والمجتمعات المهنية">Échanges de pratiques et communautés professionnelles</li>
-    </ul>
-   </article>
+      <p class="intro">
+        Les sept axes stratégiques identifiés comme les piliers fondamentaux de l’intervention du CPRIT pour la période 2025-2030.
+      </p>
 
-   <article class="card">
-    <div class="num">AXE 3</div>
-    <h3 data-fr="Bilinguisme et ressources pédagogiques" data-en="Bilingualism and educational resources" data-ar="الثنائية اللغوية والموارد التربوية">Bilinguisme et ressources pédagogiques</h3>
-    <p data-fr="Contribuer au développement de pratiques de formation et de ressources adaptées au contexte bilingue du système éducatif tchadien." data-en="Contribute to training practices and resources suited to the bilingual context of Chad's education system." data-ar="المساهمة في تطوير ممارسات تكوين وموارد ملائمة للسياق الثنائي اللغة للنظام التعليمي التشادي.">Contribuer au développement de pratiques de formation et de ressources adaptées au contexte bilingue du système éducatif tchadien.</p>
-    <ul>
-     <li data-fr="Ressources en français et en arabe" data-en="Resources in French and Arabic" data-ar="موارد باللغتين الفرنسية والعربية">Ressources en français et en arabe</li>
-     <li data-fr="Production et adaptation de supports" data-en="Production and adaptation of materials" data-ar="إنتاج وتكييف الوسائل">Production et adaptation de supports</li>
-     <li data-fr="Valorisation des pratiques bilingues" data-en="Promoting bilingual practices" data-ar="تعزيز الممارسات الثنائية اللغة">Valorisation des pratiques bilingues</li>
-    </ul>
-   </article>
+      <ul class="axis-list">
+        <li>
+          <strong>Axe 1:</strong> Promotion du Centre Pédagogique Régional de l’ICESCO au Tchad
+        </li>
 
-   <article class="card">
-    <div class="num">AXE 4</div>
-    <h3 data-fr="Innovation pédagogique et transformation numérique" data-en="Pedagogical innovation and digital transformation" data-ar="الابتكار التربوي والتحول الرقمي">Innovation pédagogique et transformation numérique</h3>
-    <p data-fr="Encourager l’expérimentation pédagogique et l’utilisation pertinente du numérique pour enrichir les pratiques d’enseignement et de formation." data-en="Encourage pedagogical experimentation and the appropriate use of digital tools to enrich teaching and training practices." data-ar="تشجيع التجريب التربوي والاستخدام الملائم للتقنيات الرقمية لإثراء ممارسات التعليم والتكوين.">Encourager l’expérimentation pédagogique et l’utilisation pertinente du numérique pour enrichir les pratiques d’enseignement et de formation.</p>
-    <ul>
-     <li data-fr="Formation aux outils numériques" data-en="Digital skills training" data-ar="التكوين على الأدوات الرقمية">Formation aux outils numériques</li>
-     <li data-fr="Ressources et dispositifs d’apprentissage numériques" data-en="Digital learning resources and systems" data-ar="موارد وأنظمة التعلم الرقمي">Ressources et dispositifs d’apprentissage numériques</li>
-     <li data-fr="Partage des innovations et expériences" data-en="Sharing innovations and experiences" data-ar="تبادل الابتكارات والخبرات">Partage des innovations et expériences</li>
-    </ul>
-   </article>
+        <li>
+          <strong>Axe 2:</strong> Apprentissage et compétences fondamentales
+        </li>
 
-   <article class="card">
-    <div class="num">AXE 5</div>
-    <h3 data-fr="Partenariats, coopération et rayonnement" data-en="Partnerships, cooperation and outreach" data-ar="الشراكات والتعاون والإشعاع">Partenariats, coopération et rayonnement</h3>
-    <p data-fr="Développer les collaborations avec les institutions éducatives, les universités, les partenaires nationaux et internationaux et les réseaux professionnels." data-en="Develop collaboration with educational institutions, universities, national and international partners and professional networks." data-ar="تطوير التعاون مع المؤسسات التعليمية والجامعات والشركاء الوطنيين والدوليين والشبكات المهنية.">Développer les collaborations avec les institutions éducatives, les universités, les partenaires nationaux et internationaux et les réseaux professionnels.</p>
-    <ul>
-     <li data-fr="Concertation et conventions de partenariat" data-en="Consultation and partnership agreements" data-ar="التشاور واتفاقيات الشراكة">Concertation et conventions de partenariat</li>
-     <li data-fr="Échanges d’expertise et de bonnes pratiques" data-en="Exchange of expertise and good practices" data-ar="تبادل الخبرات والممارسات الجيدة">Échanges d’expertise et de bonnes pratiques</li>
-     <li data-fr="Participation aux réseaux de coopération" data-en="Participation in cooperation networks" data-ar="المشاركة في شبكات التعاون">Participation aux réseaux de coopération</li>
-    </ul>
-   </article>
+        <li>
+          <strong>Axe 3:</strong> Sciences, Technologie, Innovation et Intelligence Artificielle
+        </li>
 
-   <article class="card">
-    <div class="num">AXE 6</div>
-    <h3 data-fr="Gouvernance, qualité et suivi-évaluation" data-en="Governance, quality and monitoring and evaluation" data-ar="الحوكمة والجودة والمتابعة والتقييم">Gouvernance, qualité et suivi-évaluation</h3>
-    <p data-fr="Renforcer les capacités institutionnelles du Centre, la qualité de ses services et la culture de gestion axée sur les résultats." data-en="Strengthen the Centre's institutional capacities, service quality and results-based management culture." data-ar="تعزيز القدرات المؤسسية للمركز وجودة خدماته وثقافة التسيير القائم على النتائج.">Renforcer les capacités institutionnelles du Centre, la qualité de ses services et la culture de gestion axée sur les résultats.</p>
-    <ul>
-     <li data-fr="Planification et coordination des activités" data-en="Planning and coordination of activities" data-ar="تخطيط الأنشطة وتنسيقها">Planification et coordination des activités</li>
-     <li data-fr="Suivi des résultats et évaluation" data-en="Results monitoring and evaluation" data-ar="متابعة النتائج وتقييمها">Suivi des résultats et évaluation</li>
-     <li data-fr="Amélioration continue et redevabilité" data-en="Continuous improvement and accountability" data-ar="التحسين المستمر والمساءلة">Amélioration continue et redevabilité</li>
-    </ul>
-   </article>
-  </div>
- </section>
+        <li>
+          <strong>Axe 4:</strong> Entrepreneuriat et Développement des TPE/PME
+        </li>
 
- <section class="section">
-  <div class="kicker" data-fr="03 — ARTICULATION" data-en="03 — INTEGRATION" data-ar="03 — الترابط">03 — ARTICULATION</div>
-  <h2 data-fr="Des axes complémentaires et interdépendants" data-en="Complementary and interconnected priorities" data-ar="محاور متكاملة ومترابطة">Des axes complémentaires et interdépendants</h2>
-  <div class="note" data-fr="Les six axes sont conçus comme un ensemble cohérent. La formation initiale et continue constitue le cœur des interventions, tandis que le bilinguisme, les ressources, le numérique, les partenariats et la gouvernance renforcent leur qualité, leur portée et leur durabilité. Leur programmation détaillée sera précisée dans les plans d’action et les programmes de formation."
-       data-en="The six priorities form a coherent whole. Initial and continuing training are at the heart of the Centre's activities, while bilingualism, resources, digital learning, partnerships and governance strengthen their quality, reach and sustainability. Detailed implementation will be set out in action plans and training programmes."
-       data-ar="تشكل المحاور الستة منظومة متكاملة. ويقع التكوين الأساسي والمستمر في صميم تدخلات المركز، بينما تعزز الثنائية اللغوية والموارد والتقنيات الرقمية والشراكات والحوكمة جودة هذه التدخلات ونطاقها واستدامتها. وسيتم تفصيل تنفيذها ضمن خطط العمل وبرامج التكوين.">Les six axes sont conçus comme un ensemble cohérent. La formation initiale et continue constitue le cœur des interventions, tandis que le bilinguisme, les ressources, le numérique, les partenariats et la gouvernance renforcent leur qualité, leur portée et leur durabilité. Leur programmation détaillée sera précisée dans les plans d’action et les programmes de formation.</div>
- </section>
+        <li>
+          <strong>Axe 5:</strong> Santé et bien être social
+        </li>
 
- <section class="section">
-  <div class="kicker" data-fr="04 — NAVIGATION" data-en="04 — NAVIGATION" data-ar="04 — التصفح">04 — NAVIGATION</div>
-  <h2 data-fr="Les autres composantes de la stratégie" data-en="Other components of the strategy" data-ar="المكونات الأخرى للاستراتيجية">Les autres composantes de la stratégie</h2>
-  <div class="links">
-   <a href="vision-strategique.html"><small>01</small><span data-fr="Vision et objectif général →" data-en="Vision and overall objective →" data-ar="الرؤية والهدف العام ←">Vision et objectif général →</span></a>
-   <a href="objectifs-specifiques.html"><small>02</small><span data-fr="Objectifs spécifiques →" data-en="Specific objectives →" data-ar="الأهداف المحددة ←">Objectifs spécifiques →</span></a>
-   <a href="programmes-formation.html"><small>04</small><span data-fr="Programmes de formation →" data-en="Training programmes →" data-ar="برامج التكوين ←">Programmes de formation →</span></a>
-  </div>
- </section>
-</main>
-<footer>
- <div data-fr="CPRIT — Centre pédagogique régional de l’ICESCO au Tchad" data-en="CPRIT — ICESCO Regional Pedagogical Centre in Chad" data-ar="المركز التربوي الإقليمي للإيسيسكو في تشاد">CPRIT — Centre pédagogique régional de l’ICESCO au Tchad</div>
- © 2026 CPRIT — <span data-fr="Tous droits réservés" data-en="All rights reserved" data-ar="جميع الحقوق محفوظة">Tous droits réservés</span>
-</footer>
-<script>
-(function(){
- const selector=document.getElementById("lang");
- function setLanguage(lang){
-  document.documentElement.lang=lang;
-  document.documentElement.dir=lang==="ar"?"rtl":"ltr";
-  document.querySelectorAll("[data-fr]").forEach(el=>{
-   const value=el.getAttribute("data-"+lang);
-   if(value!==null) el.textContent=value;
-  });
-  selector.value=lang;
- }
- selector.addEventListener("change",()=>setLanguage(selector.value));
- setLanguage("fr");
-})();
-</script>
+        <li>
+          <strong>Axe 6:</strong> Paix durable et Cohabitation Pacifique
+        </li>
+
+        <li>
+          <strong>Axe 7:</strong> Autonomisation de la Femme, de la jeunesse et de la Famille
+        </li>
+      </ul>
+    </article>
+  </main>
+
+  <footer>
+    CPRIT — Centre Pédagogique Régional de l’ICESCO au Tchad
+  </footer>
+
 </body>
 </html>
