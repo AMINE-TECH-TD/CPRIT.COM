@@ -1,0 +1,730 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#064B35">
+  <meta name="description" content="Vision stratégique et objectif général du CPRIT pour la période 2026-2030.">
+  <title>Vision et objectif général | CPRIT</title>
+
+  <link rel="stylesheet" href="styles.css?v=10">
+
+  <style>
+    :root {
+      --cprit-dark: #064B35;
+      --cprit-green: #087A4B;
+      --cprit-light: #159766;
+      --cprit-pale: #EAF4EE;
+      --cprit-bg: #F7FAF8;
+      --cprit-text: #26382F;
+      --cprit-muted: #64756B;
+    }
+
+    body {
+      background: var(--cprit-bg);
+      color: var(--cprit-text);
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .strategy-header {
+      background: #fff;
+      border-bottom: 1px solid #e2ebe5;
+      position: relative;
+      z-index: 100;
+    }
+
+    .strategy-header-inner {
+      max-width: 1200px;
+      margin: auto;
+      padding: 15px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+    }
+
+    .strategy-brand {
+      color: var(--cprit-dark);
+      font-size: 25px;
+      font-weight: 800;
+      text-decoration: none;
+      letter-spacing: 1px;
+      white-space: nowrap;
+    }
+
+    .strategy-brand small {
+      display: block;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      color: var(--cprit-muted);
+      margin-top: 3px;
+    }
+
+    .strategy-nav {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 17px;
+    }
+
+    .strategy-nav a,
+    .strategy-nav button {
+      color: var(--cprit-dark);
+      background: transparent;
+      border: 0;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      padding: 9px 3px;
+    }
+
+    .strategy-nav a:hover,
+    .strategy-nav button:hover {
+      color: var(--cprit-light);
+    }
+
+    .strategy-dropdown {
+      position: relative;
+    }
+
+    .strategy-dropdown-menu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      right: 0;
+      min-width: 245px;
+      background: #fff;
+      border: 1px solid #e2ebe5;
+      border-radius: 10px;
+      box-shadow: 0 12px 30px rgba(0,0,0,.10);
+      padding: 8px;
+    }
+
+    .strategy-dropdown:hover .strategy-dropdown-menu,
+    .strategy-dropdown:focus-within .strategy-dropdown-menu {
+      display: block;
+    }
+
+    .strategy-dropdown-menu a {
+      display: block;
+      padding: 11px 12px;
+      border-radius: 6px;
+      font-weight: 500;
+    }
+
+    .strategy-dropdown-menu a:hover,
+    .strategy-dropdown-menu a.current {
+      background: var(--cprit-pale);
+      color: var(--cprit-dark);
+    }
+
+    .strategy-language {
+      border: 1px solid #d8e5dc;
+      border-radius: 7px;
+      padding: 8px;
+      color: var(--cprit-dark);
+      background: #fff;
+    }
+
+    .strategy-hero {
+      background: linear-gradient(125deg, #064B35, #087A4B);
+      color: #fff;
+      padding: 65px 22px;
+    }
+
+    .strategy-hero-inner {
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .strategy-breadcrumb {
+      font-size: 13px;
+      color: #d3eadc;
+      margin-bottom: 20px;
+    }
+
+    .strategy-breadcrumb a {
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .strategy-label {
+      display: inline-block;
+      background: rgba(255,255,255,.14);
+      border: 1px solid rgba(255,255,255,.25);
+      border-radius: 30px;
+      padding: 8px 15px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 18px;
+    }
+
+    .strategy-hero h1 {
+      font-size: clamp(30px, 5vw, 48px);
+      line-height: 1.18;
+      max-width: 850px;
+      margin: 0 0 18px;
+    }
+
+    .strategy-hero p {
+      max-width: 780px;
+      color: #e2f1e8;
+      font-size: 17px;
+      line-height: 1.8;
+      margin: 0;
+    }
+
+    .strategy-container {
+      max-width: 1100px;
+      margin: auto;
+      padding: 55px 22px 70px;
+    }
+
+    .strategy-section {
+      margin-bottom: 45px;
+    }
+
+    .strategy-section-heading {
+      margin-bottom: 22px;
+    }
+
+    .strategy-section-heading span {
+      display: block;
+      color: var(--cprit-light);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 9px;
+    }
+
+    .strategy-section-heading h2 {
+      color: var(--cprit-dark);
+      font-size: clamp(24px, 3vw, 32px);
+      margin: 0;
+    }
+
+    .strategy-section p {
+      font-size: 16px;
+      line-height: 1.9;
+      color: #4c5d53;
+    }
+
+    .strategy-vision-box {
+      background: #fff;
+      border-left: 5px solid var(--cprit-light);
+      border-radius: 10px;
+      padding: 28px 30px;
+      box-shadow: 0 5px 22px rgba(20,70,40,.06);
+    }
+
+    .strategy-vision-box p {
+      color: var(--cprit-dark);
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 1.8;
+      margin: 0;
+    }
+
+    .strategy-objective {
+      background: var(--cprit-pale);
+      border-radius: 12px;
+      padding: 28px;
+      margin-top: 20px;
+    }
+
+    .strategy-objective h3 {
+      color: var(--cprit-dark);
+      font-size: 20px;
+      margin: 0 0 12px;
+    }
+
+    .strategy-objective p {
+      margin: 0;
+    }
+
+    .strategy-priorities {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 22px;
+    }
+
+    .strategy-priority {
+      background: #fff;
+      border: 1px solid #e3ece6;
+      border-radius: 10px;
+      padding: 23px;
+    }
+
+    .strategy-priority .number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      background: var(--cprit-pale);
+      color: var(--cprit-green);
+      border-radius: 50%;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .strategy-priority h3 {
+      color: var(--cprit-dark);
+      font-size: 17px;
+      margin: 0 0 9px;
+    }
+
+    .strategy-priority p {
+      font-size: 14px;
+      line-height: 1.75;
+      margin: 0;
+    }
+
+    .strategy-navigation {
+      border-top: 1px solid #e0e9e3;
+      padding-top: 30px;
+      margin-top: 55px;
+    }
+
+    .strategy-navigation h2 {
+      color: var(--cprit-dark);
+      font-size: 22px;
+      margin-bottom: 18px;
+    }
+
+    .strategy-links {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .strategy-link-card {
+      display: block;
+      background: #fff;
+      border: 1px solid #e1ebe4;
+      border-radius: 9px;
+      padding: 18px;
+      text-decoration: none;
+      color: var(--cprit-dark);
+      font-weight: 700;
+      transition: .2s ease;
+    }
+
+    .strategy-link-card:hover {
+      border-color: var(--cprit-light);
+      transform: translateY(-3px);
+      box-shadow: 0 7px 18px rgba(20,70,40,.08);
+    }
+
+    .strategy-link-card span {
+      display: block;
+      color: var(--cprit-muted);
+      font-size: 12px;
+      font-weight: 500;
+      margin-top: 7px;
+    }
+
+    .strategy-footer {
+      background: var(--cprit-dark);
+      color: #e5f1e9;
+      text-align: center;
+      padding: 25px 15px;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    [dir="rtl"] {
+      text-align: right;
+    }
+
+    [dir="rtl"] .strategy-vision-box {
+      border-left: 0;
+      border-right: 5px solid var(--cprit-light);
+    }
+
+    @media (max-width: 850px) {
+      .strategy-header-inner {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .strategy-nav {
+        gap: 10px;
+      }
+
+      .strategy-dropdown-menu {
+        left: 0;
+        right: auto;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .strategy-hero {
+        padding: 45px 18px;
+      }
+
+      .strategy-container {
+        padding: 38px 17px 50px;
+      }
+
+      .strategy-priorities,
+      .strategy-links {
+        grid-template-columns: 1fr;
+      }
+
+      .strategy-vision-box,
+      .strategy-objective {
+        padding: 21px;
+      }
+
+      .strategy-vision-box p {
+        font-size: 17px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="strategy-header">
+    <div class="strategy-header-inner">
+
+      <a href="index.html" class="strategy-brand">
+        CPRIT
+        <small>CENTRE PÉDAGOGIQUE RÉGIONAL</small>
+      </a>
+
+      <nav class="strategy-nav" aria-label="Navigation principale">
+
+        <a href="index.html" data-page-fr="Accueil" data-page-en="Home" data-page-ar="الرئيسية">Accueil</a>
+
+        <div class="strategy-dropdown">
+          <button type="button" data-page-fr="Le CPRIT ▾" data-page-en="About CPRIT ▾" data-page-ar="المركز ▾">Le CPRIT ▾</button>
+          <div class="strategy-dropdown-menu">
+            <a href="index.html#presentation" data-page-fr="Présentation" data-page-en="Presentation" data-page-ar="التعريف بالمركز">Présentation</a>
+            <a href="index.html#histoire" data-page-fr="Notre histoire" data-page-en="Our history" data-page-ar="تاريخنا">Notre histoire</a>
+          </div>
+        </div>
+
+        <a href="index.html#formation" data-page-fr="Formation" data-page-en="Training" data-page-ar="التكوين">Formation</a>
+
+        <a href="index.html#plateforme" data-page-fr="Plateforme" data-page-en="Platform" data-page-ar="المنصة">Plateforme</a>
+
+        <div class="strategy-dropdown">
+          <button type="button" data-page-fr="Ressources ▾" data-page-en="Resources ▾" data-page-ar="الموارد ▾">Ressources ▾</button>
+          <div class="strategy-dropdown-menu">
+            <a href="index.html#publications" data-page-fr="Publications" data-page-en="Publications" data-page-ar="المنشورات">Publications</a>
+            <a href="vision-strategique.html" class="current" data-page-fr="Vision et objectif général" data-page-en="Vision and overall objective" data-page-ar="الرؤية والهدف العام">Vision et objectif général</a>
+            <a href="objectifs-specifiques.html" data-page-fr="Objectifs spécifiques" data-page-en="Specific objectives" data-page-ar="الأهداف المحددة">Objectifs spécifiques</a>
+            <a href="axes-strategiques.html" data-page-fr="Axes stratégiques" data-page-en="Strategic priorities" data-page-ar="المحاور الاستراتيجية">Axes stratégiques</a>
+            <a href="programmes-formation.html" data-page-fr="Programmes de formation" data-page-en="Training programmes" data-page-ar="برامج التكوين">Programmes de formation</a>
+            <a href="index.html#liens" data-page-fr="Liens utiles" data-page-en="Useful links" data-page-ar="روابط مفيدة">Liens utiles</a>
+          </div>
+        </div>
+
+        <select class="strategy-language" id="strategyLanguage" aria-label="Choisir la langue">
+          <option value="fr">Français</option>
+          <option value="en">English</option>
+          <option value="ar">العربية</option>
+        </select>
+
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="strategy-hero">
+      <div class="strategy-hero-inner">
+
+        <div class="strategy-breadcrumb">
+          <a href="index.html" data-page-fr="Accueil" data-page-en="Home" data-page-ar="الرئيسية">Accueil</a>
+          /
+          <span data-page-fr="Ressources" data-page-en="Resources" data-page-ar="الموارد">Ressources</span>
+          /
+          <span data-page-fr="Stratégie 2026–2030" data-page-en="Strategy 2026–2030" data-page-ar="استراتيجية 2026–2030">Stratégie 2026–2030</span>
+        </div>
+
+        <div class="strategy-label"
+             data-page-fr="STRATÉGIE INSTITUTIONNELLE 2026–2030"
+             data-page-en="INSTITUTIONAL STRATEGY 2026–2030"
+             data-page-ar="الاستراتيجية المؤسسية 2026–2030">
+          STRATÉGIE INSTITUTIONNELLE 2026–2030
+        </div>
+
+        <h1
+          data-page-fr="Vision stratégique et objectif général"
+          data-page-en="Strategic vision and overall objective"
+          data-page-ar="الرؤية الاستراتيجية والهدف العام">
+          Vision stratégique et objectif général
+        </h1>
+
+        <p
+          data-page-fr="Une orientation commune pour renforcer la qualité de la formation, accompagner les acteurs de l’éducation et contribuer au développement du système éducatif au Tchad."
+          data-page-en="A shared direction to strengthen the quality of training, support education professionals and contribute to the development of the education system in Chad."
+          data-page-ar="توجه مشترك لتعزيز جودة التكوين ومواكبة الفاعلين في مجال التعليم والمساهمة في تطوير النظام التعليمي في تشاد.">
+          Une orientation commune pour renforcer la qualité de la formation, accompagner les acteurs de l’éducation et contribuer au développement du système éducatif au Tchad.
+        </p>
+
+      </div>
+    </section>
+
+    <div class="strategy-container">
+
+      <section class="strategy-section">
+        <div class="strategy-section-heading">
+          <span data-page-fr="01 — NOTRE AMBITION" data-page-en="01 — OUR AMBITION" data-page-ar="01 — طموحنا">01 — NOTRE AMBITION</span>
+          <h2 data-page-fr="La vision du CPRIT à l’horizon 2030"
+              data-page-en="CPRIT's vision for 2030"
+              data-page-ar="رؤية المركز في أفق 2030">
+            La vision du CPRIT à l’horizon 2030
+          </h2>
+        </div>
+
+        <div class="strategy-vision-box">
+          <p
+            data-page-fr="Faire du CPRIT un centre de référence en matière de formation pédagogique et professionnelle, reconnu pour la qualité de ses approches, son engagement en faveur du bilinguisme et sa contribution à l’amélioration durable de l’éducation au Tchad."
+            data-page-en="To make CPRIT a reference centre for pedagogical and professional training, recognised for the quality of its approaches, its commitment to bilingualism and its contribution to the sustainable improvement of education in Chad."
+            data-page-ar="جعل المركز مرجعاً في مجال التكوين التربوي والمهني، يتميز بجودة مناهجه والتزامه بالثنائية اللغوية ومساهمته في التحسين المستدام للتعليم في تشاد.">
+            Faire du CPRIT un centre de référence en matière de formation pédagogique et professionnelle, reconnu pour la qualité de ses approches, son engagement en faveur du bilinguisme et sa contribution à l’amélioration durable de l’éducation au Tchad.
+          </p>
+        </div>
+
+        <p
+          data-page-fr="Cette vision traduit l’ambition de consolider le rôle du Centre pédagogique régional de l’ICESCO au Tchad dans le développement des compétences des personnels de l’éducation. Elle repose sur une formation de qualité, adaptée aux réalités du terrain et ouverte aux évolutions pédagogiques, scientifiques et technologiques."
+          data-page-en="This vision reflects the ambition to strengthen the role of the ICESCO Regional Pedagogical Centre in Chad in developing the skills of education personnel. It is based on high-quality training adapted to local realities and open to pedagogical, scientific and technological developments."
+          data-page-ar="تعكس هذه الرؤية الطموح إلى تعزيز دور المركز التربوي الإقليمي للإيسيسكو في تشاد في تنمية كفاءات العاملين في قطاع التعليم. وترتكز على تكوين جيد يتلاءم مع الواقع الميداني وينفتح على التطورات التربوية والعلمية والتكنولوجية.">
+          Cette vision traduit l’ambition de consolider le rôle du Centre pédagogique régional de l’ICESCO au Tchad dans le développement des compétences des personnels de l’éducation. Elle repose sur une formation de qualité, adaptée aux réalités du terrain et ouverte aux évolutions pédagogiques, scientifiques et technologiques.
+        </p>
+      </section>
+
+      <section class="strategy-section">
+        <div class="strategy-section-heading">
+          <span data-page-fr="02 — NOTRE FINALITÉ" data-page-en="02 — OUR PURPOSE" data-page-ar="02 — غايتنا">02 — NOTRE FINALITÉ</span>
+          <h2 data-page-fr="L’objectif général"
+              data-page-en="The overall objective"
+              data-page-ar="الهدف العام">
+            L’objectif général
+          </h2>
+        </div>
+
+        <div class="strategy-objective">
+          <h3
+            data-page-fr="Renforcer durablement les capacités pédagogiques et professionnelles"
+            data-page-en="Sustainably strengthen pedagogical and professional capacities"
+            data-page-ar="تعزيز القدرات التربوية والمهنية بصورة مستدامة">
+            Renforcer durablement les capacités pédagogiques et professionnelles
+          </h3>
+
+          <p
+            data-page-fr="L’objectif général de la stratégie 2026–2030 est de contribuer à l’amélioration de la qualité de l’éducation au Tchad en renforçant les capacités des enseignants, des formateurs, des encadreurs et des autres acteurs éducatifs, à travers des dispositifs de formation initiale et continue, des ressources pédagogiques adaptées, l’innovation et des partenariats institutionnels."
+            data-page-en="The overall objective of the 2026–2030 strategy is to contribute to improving the quality of education in Chad by strengthening the capacities of teachers, trainers, supervisors and other education professionals through initial and continuing training, appropriate educational resources, innovation and institutional partnerships."
+            data-page-ar="يتمثل الهدف العام لاستراتيجية 2026–2030 في المساهمة في تحسين جودة التعليم في تشاد من خلال تعزيز قدرات المعلمين والمكونين والمشرفين وسائر الفاعلين التربويين، عبر التكوين الأساسي والمستمر والموارد التربوية الملائمة والابتكار والشراكات المؤسسية.">
+            L’objectif général de la stratégie 2026–2030 est de contribuer à l’amélioration de la qualité de l’éducation au Tchad en renforçant les capacités des enseignants, des formateurs, des encadreurs et des autres acteurs éducatifs, à travers des dispositifs de formation initiale et continue, des ressources pédagogiques adaptées, l’innovation et des partenariats institutionnels.
+          </p>
+        </div>
+      </section>
+
+      <section class="strategy-section">
+        <div class="strategy-section-heading">
+          <span data-page-fr="03 — NOS ORIENTATIONS" data-page-en="03 — OUR DIRECTIONS" data-page-ar="03 — توجهاتنا">03 — NOS ORIENTATIONS</span>
+          <h2 data-page-fr="Les principes qui guident notre vision"
+              data-page-en="The principles guiding our vision"
+              data-page-ar="المبادئ التي توجه رؤيتنا">
+            Les principes qui guident notre vision
+          </h2>
+        </div>
+
+        <p
+          data-page-fr="La mise en œuvre de cette vision s’appuie sur plusieurs orientations complémentaires qui doivent guider les interventions du Centre durant la période 2026–2030."
+          data-page-en="The implementation of this vision is based on several complementary directions that should guide the Centre's activities during the 2026–2030 period."
+          data-page-ar="يعتمد تنفيذ هذه الرؤية على مجموعة من التوجهات المتكاملة التي ينبغي أن توجه أنشطة المركز خلال الفترة 2026–2030.">
+          La mise en œuvre de cette vision s’appuie sur plusieurs orientations complémentaires qui doivent guider les interventions du Centre durant la période 2026–2030.
+        </p>
+
+        <div class="strategy-priorities">
+
+          <article class="strategy-priority">
+            <div class="number">01</div>
+            <h3 data-page-fr="Qualité de la formation"
+                data-page-en="Quality of training"
+                data-page-ar="جودة التكوين">Qualité de la formation</h3>
+            <p
+              data-page-fr="Développer des formations pertinentes, structurées et adaptées aux besoins réels des personnels éducatifs."
+              data-page-en="Develop relevant, structured training adapted to the actual needs of education personnel."
+              data-page-ar="تطوير برامج تكوين ملائمة ومنظمة تستجيب للاحتياجات الفعلية للعاملين في قطاع التعليم.">
+              Développer des formations pertinentes, structurées et adaptées aux besoins réels des personnels éducatifs.
+            </p>
+          </article>
+
+          <article class="strategy-priority">
+            <div class="number">02</div>
+            <h3 data-page-fr="Bilinguisme et ouverture linguistique"
+                data-page-en="Bilingualism and linguistic openness"
+                data-page-ar="الثنائية اللغوية والانفتاح اللغوي">Bilinguisme et ouverture linguistique</h3>
+            <p
+              data-page-fr="Valoriser le français et l’arabe dans les pratiques de formation et encourager l’ouverture aux autres langues utiles à l’éducation."
+              data-page-en="Promote French and Arabic in training practices and encourage openness to other languages useful in education."
+              data-page-ar="تعزيز استخدام اللغتين الفرنسية والعربية في ممارسات التكوين وتشجيع الانفتاح على اللغات الأخرى المفيدة للتعليم.">
+              Valoriser le français et l’arabe dans les pratiques de formation et encourager l’ouverture aux autres langues utiles à l’éducation.
+            </p>
+          </article>
+
+          <article class="strategy-priority">
+            <div class="number">03</div>
+            <h3 data-page-fr="Innovation pédagogique et numérique"
+                data-page-en="Pedagogical and digital innovation"
+                data-page-ar="الابتكار التربوي والرقمي">Innovation pédagogique et numérique</h3>
+            <p
+              data-page-fr="Encourager les méthodes pédagogiques innovantes et l’utilisation pertinente des outils numériques dans les apprentissages."
+              data-page-en="Encourage innovative teaching methods and the appropriate use of digital tools in learning."
+              data-page-ar="تشجيع الأساليب التربوية المبتكرة والاستخدام الملائم للأدوات الرقمية في التعلم.">
+              Encourager les méthodes pédagogiques innovantes et l’utilisation pertinente des outils numériques dans les apprentissages.
+            </p>
+          </article>
+
+          <article class="strategy-priority">
+            <div class="number">04</div>
+            <h3 data-page-fr="Coopération et partenariats"
+                data-page-en="Cooperation and partnerships"
+                data-page-ar="التعاون والشراكات">Coopération et partenariats</h3>
+            <p
+              data-page-fr="Renforcer les relations avec les institutions éducatives, les partenaires techniques et les organismes de coopération."
+              data-page-en="Strengthen relations with educational institutions, technical partners and cooperation organisations."
+              data-page-ar="تعزيز العلاقات مع المؤسسات التعليمية والشركاء الفنيين وهيئات التعاون.">
+              Renforcer les relations avec les institutions éducatives, les partenaires techniques et les organismes de coopération.
+            </p>
+          </article>
+
+          <article class="strategy-priority">
+            <div class="number">05</div>
+            <h3 data-page-fr="Inclusion et équité"
+                data-page-en="Inclusion and equity"
+                data-page-ar="الإدماج والإنصاف">Inclusion et équité</h3>
+            <p
+              data-page-fr="Promouvoir un accès équitable aux possibilités de formation et prendre en compte la diversité des publics et des contextes."
+              data-page-en="Promote equitable access to training opportunities and take into account the diversity of audiences and contexts."
+              data-page-ar="تعزيز تكافؤ فرص الاستفادة من التكوين ومراعاة تنوع الفئات والسياقات.">
+              Promouvoir un accès équitable aux possibilités de formation et prendre en compte la diversité des publics et des contextes.
+            </p>
+          </article>
+
+          <article class="strategy-priority">
+            <div class="number">06</div>
+            <h3 data-page-fr="Pilotage et amélioration continue"
+                data-page-en="Management and continuous improvement"
+                data-page-ar="التسيير والتحسين المستمر">Pilotage et amélioration continue</h3>
+            <p
+              data-page-fr="Développer une culture de planification, de suivi, d’évaluation et d’amélioration continue des interventions."
+              data-page-en="Develop a culture of planning, monitoring, evaluation and continuous improvement of activities."
+              data-page-ar="ترسيخ ثقافة التخطيط والمتابعة والتقييم والتحسين المستمر للأنشطة.">
+              Développer une culture de planification, de suivi, d’évaluation et d’amélioration continue des interventions.
+            </p>
+          </article>
+
+        </div>
+      </section>
+
+      <section class="strategy-section">
+        <div class="strategy-section-heading">
+          <span data-page-fr="04 — PERSPECTIVE 2030" data-page-en="04 — 2030 OUTLOOK" data-page-ar="04 — أفق 2030">04 — PERSPECTIVE 2030</span>
+          <h2 data-page-fr="Le changement recherché"
+              data-page-en="The change we seek"
+              data-page-ar="التغيير المنشود">
+            Le changement recherché
+          </h2>
+        </div>
+
+        <p
+          data-page-fr="À l’horizon 2030, le CPRIT ambitionne de consolider sa contribution au développement professionnel des acteurs éducatifs, de renforcer la pertinence de ses offres de formation et de participer activement à la dynamique d’amélioration de la qualité de l’éducation. Cette ambition devra être traduite en objectifs spécifiques, en axes stratégiques et en programmes opérationnels."
+          data-page-en="By 2030, CPRIT aims to strengthen its contribution to the professional development of education personnel, improve the relevance of its training offer and actively contribute to efforts to improve the quality of education. This ambition will be translated into specific objectives, strategic priorities and operational programmes."
+          data-page-ar="في أفق 2030، يطمح المركز إلى تعزيز مساهمته في التطوير المهني للعاملين في قطاع التعليم، وتحسين ملاءمة عروض التكوين، والمشاركة الفاعلة في جهود الارتقاء بجودة التعليم. وستترجم هذه الطموحات إلى أهداف محددة ومحاور استراتيجية وبرامج تنفيذية.">
+          À l’horizon 2030, le CPRIT ambitionne de consolider sa contribution au développement professionnel des acteurs éducatifs, de renforcer la pertinence de ses offres de formation et de participer activement à la dynamique d’amélioration de la qualité de l’éducation. Cette ambition devra être traduite en objectifs spécifiques, en axes stratégiques et en programmes opérationnels.
+        </p>
+      </section>
+
+      <section class="strategy-navigation">
+        <h2 data-page-fr="Explorer les autres parties de la stratégie"
+            data-page-en="Explore the other parts of the strategy"
+            data-page-ar="استكشف الأجزاء الأخرى من الاستراتيجية">
+          Explorer les autres parties de la stratégie
+        </h2>
+
+        <div class="strategy-links">
+
+          <a href="objectifs-specifiques.html" class="strategy-link-card">
+            <span>02</span>
+            <span data-page-fr="Définir les résultats attendus" data-page-en="Define the expected results" data-page-ar="تحديد النتائج المتوقعة">Définir les résultats attendus</span>
+            <strong data-page-fr="Objectifs spécifiques →" data-page-en="Specific objectives →" data-page-ar="الأهداف المحددة ←">Objectifs spécifiques →</strong>
+          </a>
+
+          <a href="axes-strategiques.html" class="strategy-link-card">
+            <span>03</span>
+            <span data-page-fr="Identifier les priorités d’action" data-page-en="Identify action priorities" data-page-ar="تحديد أولويات العمل">Identifier les priorités d’action</span>
+            <strong data-page-fr="Axes stratégiques →" data-page-en="Strategic priorities →" data-page-ar="المحاور الاستراتيجية ←">Axes stratégiques →</strong>
+          </a>
+
+          <a href="programmes-formation.html" class="strategy-link-card">
+            <span>04</span>
+            <span data-page-fr="Organiser les interventions" data-page-en="Organise activities" data-page-ar="تنظيم التدخلات">Organiser les interventions</span>
+            <strong data-page-fr="Programmes de formation →" data-page-en="Training programmes →" data-page-ar="برامج التكوين ←">Programmes de formation →</strong>
+          </a>
+
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="strategy-footer">
+    <div
+      data-page-fr="CPRIT — Centre pédagogique régional de l’ICESCO au Tchad"
+      data-page-en="CPRIT — ICESCO Regional Pedagogical Centre in Chad"
+      data-page-ar="المركز التربوي الإقليمي للإيسيسكو في تشاد">
+      CPRIT — Centre pédagogique régional de l’ICESCO au Tchad
+    </div>
+    <div>© 2026 CPRIT — <span data-page-fr="Tous droits réservés" data-page-en="All rights reserved" data-page-ar="جميع الحقوق محفوظة">Tous droits réservés</span></div>
+  </footer>
+
+  <script>
+    (function () {
+      const languageSelector = document.getElementById("strategyLanguage");
+      const translatableElements = document.querySelectorAll("[data-page-fr]");
+
+      function applyStrategyLanguage(language) {
+        const selectedLanguage = ["fr", "en", "ar"].includes(language)
+          ? language
+          : "fr";
+
+        document.documentElement.lang = selectedLanguage;
+        document.documentElement.dir = selectedLanguage === "ar" ? "rtl" : "ltr";
+
+        translatableElements.forEach(function (element) {
+          const translation = element.getAttribute("data-page-" + selectedLanguage);
+
+          if (translation !== null) {
+            element.textContent = translation;
+          }
+        });
+
+        languageSelector.value = selectedLanguage;
+      }
+
+      languageSelector.addEventListener("change", function () {
+        applyStrategyLanguage(this.value);
+      });
+
+      applyStrategyLanguage("fr");
+    })();
+  </script>
+
+</body>
+</html>
