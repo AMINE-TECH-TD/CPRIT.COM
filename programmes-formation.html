@@ -1,173 +1,423 @@
 <!DOCTYPE html>
 <html lang="fr" dir="ltr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#064B35">
-<meta name="description" content="Programmes de formation de la stratégie 2026-2030 du CPRIT.">
-<title>Programmes de formation | CPRIT</title>
-<link rel="stylesheet" href="styles.css?v=10">
-<style>
-:root{--green:#064B35;--mid:#087A4B;--light:#159766;--pale:#EAF4EE;--bg:#F7FAF8;--text:#34483C}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}
-.top{background:#fff;border-bottom:1px solid #e2ebe5}
-.topin{max-width:1150px;margin:auto;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
-.brand{font-size:25px;font-weight:800;color:var(--green);text-decoration:none}
-.brand small{display:block;font-size:10px;letter-spacing:1px;color:#718078;margin-top:4px}
-nav{display:flex;gap:17px;align-items:center;flex-wrap:wrap}
-nav a{color:var(--green);text-decoration:none;font-size:14px;font-weight:600}
-nav a:hover{color:var(--light)}
-select{padding:8px;border:1px solid #d7e4db;border-radius:6px;background:white;color:var(--green)}
-.hero{background:linear-gradient(125deg,#064B35,#087A4B);color:white;padding:58px 22px}
-.inner{max-width:1080px;margin:auto}
-.crumb{font-size:13px;color:#d9eee1;margin-bottom:20px}
-.crumb a{color:white;text-decoration:none}
-.tag{display:inline-block;padding:8px 14px;border:1px solid #ffffff55;background:#ffffff18;border-radius:30px;font-size:12px;font-weight:bold;letter-spacing:1px}
-.hero h1{font-size:clamp(30px,5vw,46px);margin:18px 0 12px}
-.hero p{max-width:800px;color:#e4f2e9;line-height:1.8;font-size:17px}
-main{max-width:1080px;margin:auto;padding:48px 22px 65px}
-.section{margin-bottom:42px}
-.section h2{color:var(--green);font-size:27px;margin:0 0 14px}
-.kicker{color:var(--light);font-size:12px;font-weight:800;letter-spacing:1.4px;margin-bottom:9px}
-.section>p{line-height:1.9;color:#526258}
-.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px;margin-top:22px}
-.card{background:#fff;border:1px solid #e1ebe4;border-radius:11px;padding:23px;box-shadow:0 4px 15px #173d2610}
-.num{width:38px;height:38px;border-radius:9px;display:grid;place-items:center;background:var(--pale);color:var(--mid);font-weight:800;margin-bottom:13px}
-.card h3{color:var(--green);font-size:18px;margin:0 0 9px}
-.card p{font-size:14px;line-height:1.8;color:#59695f;margin:0}
-.card ul{padding-left:19px;margin:12px 0 0;color:#59695f;font-size:14px;line-height:1.9}
-.note{background:var(--pale);border-left:5px solid var(--light);padding:23px 25px;border-radius:9px;line-height:1.9}
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}
-.step{background:white;border:1px solid #e1ebe4;border-radius:9px;padding:17px}
-.step strong{display:block;color:var(--green);margin-bottom:8px}
-.step p{font-size:13px;line-height:1.7;color:#59695f;margin:0}
-.links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
-.links a{background:#fff;border:1px solid #e1ebe4;border-radius:9px;padding:17px;text-decoration:none;color:var(--green);font-weight:bold;line-height:1.5}
-.links a:hover{border-color:var(--light);background:var(--pale)}
-.links small{display:block;color:#68796e;font-weight:normal;margin-bottom:6px}
-footer{background:var(--green);color:#e5f1e9;text-align:center;padding:24px 15px;font-size:13px;line-height:1.8}
-[dir=rtl] body{text-align:right}
-[dir=rtl] .note{border-left:0;border-right:5px solid var(--light)}
-[dir=rtl] .card ul{padding-left:0;padding-right:19px}
-@media(max-width:750px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:650px){.cards,.links,.steps{grid-template-columns:1fr}.topin{align-items:flex-start}nav{gap:12px}.hero{padding:42px 18px}main{padding:36px 17px}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#064B35">
+
+  <title>Programmes de formation | Stratégie 2026–2030 - CPRIT</title>
+
+  <style>
+    :root {
+      --green-dark: #064B35;
+      --green: #087A4B;
+      --green-light: #159766;
+      --background: #F7FAF8;
+      --soft: #EAF4EE;
+      --text: #24352D;
+      --muted: #60756A;
+      --white: #FFFFFF;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--background);
+      color: var(--text);
+      line-height: 1.8;
+    }
+
+    header {
+      background: var(--green-dark);
+      color: white;
+      padding: 24px 6%;
+    }
+
+    .header-inner {
+      width: min(1100px, 100%);
+      margin: auto;
+    }
+
+    .brand {
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .brand a {
+      color: white;
+      text-decoration: none;
+    }
+
+    .strategy-label {
+      margin-top: 5px;
+      color: #D5EBDD;
+      font-size: 14px;
+    }
+
+    main {
+      width: min(1050px, 92%);
+      margin: 35px auto 55px;
+    }
+
+    .breadcrumb {
+      margin-bottom: 22px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .breadcrumb a {
+      color: var(--green);
+      text-decoration: none;
+    }
+
+    .breadcrumb a:hover {
+      text-decoration: underline;
+    }
+
+    .document {
+      background: var(--white);
+      padding: 38px;
+      border-radius: 12px;
+      border-top: 5px solid var(--green);
+      box-shadow: 0 5px 25px rgba(6, 75, 53, 0.07);
+    }
+
+    h1 {
+      color: var(--green-dark);
+      font-size: clamp(27px, 4vw, 36px);
+      margin: 0 0 30px;
+      padding-bottom: 15px;
+      border-bottom: 2px solid var(--soft);
+    }
+
+    .training {
+      margin-bottom: 35px;
+      padding-bottom: 25px;
+      border-bottom: 1px solid #E5EEE8;
+    }
+
+    .training:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    h2 {
+      color: var(--green-dark);
+      font-size: 21px;
+      line-height: 1.5;
+      margin: 0 0 18px;
+    }
+
+    .training ul {
+      padding-left: 25px;
+      margin: 0;
+    }
+
+    .training li {
+      padding-left: 5px;
+      margin-bottom: 13px;
+    }
+
+    .training li::marker {
+      color: var(--green);
+    }
+
+    .training strong {
+      color: var(--green-dark);
+    }
+
+    footer {
+      background: var(--green-dark);
+      color: white;
+      text-align: center;
+      padding: 24px 15px;
+      font-size: 13px;
+    }
+
+    @media (max-width: 650px) {
+      header {
+        padding: 20px 5%;
+      }
+
+      main {
+        width: 94%;
+        margin: 22px auto 35px;
+      }
+
+      .document {
+        padding: 23px 18px;
+      }
+
+      h1 {
+        font-size: 27px;
+      }
+
+      h2 {
+        font-size: 19px;
+      }
+
+      .training ul {
+        padding-left: 21px;
+      }
+    }
+  </style>
 </head>
+
 <body>
-<header class="top">
- <div class="topin">
-  <a class="brand" href="index.html">CPRIT<small>CENTRE PÉDAGOGIQUE RÉGIONAL</small></a>
-  <nav aria-label="Navigation principale">
-   <a href="index.html" data-fr="Accueil" data-en="Home" data-ar="الرئيسية">Accueil</a>
-   <a href="index.html#presentation" data-fr="Le CPRIT" data-en="About CPRIT" data-ar="المركز">Le CPRIT</a>
-   <a href="index.html#formation" data-fr="Formation" data-en="Training" data-ar="التكوين">Formation</a>
-   <a href="index.html#publications" data-fr="Ressources" data-en="Resources" data-ar="الموارد">Ressources</a>
-   <select id="lang" aria-label="Langue"><option value="fr">Français</option><option value="en">English</option><option value="ar">العربية</option></select>
-  </nav>
- </div>
-</header>
 
-<section class="hero">
- <div class="inner">
-  <div class="crumb"><a href="index.html" data-fr="Accueil" data-en="Home" data-ar="الرئيسية">Accueil</a> / <span data-fr="Stratégie 2026–2030" data-en="Strategy 2026–2030" data-ar="استراتيجية 2026–2030">Stratégie 2026–2030</span></div>
-  <span class="tag" data-fr="STRATÉGIE INSTITUTIONNELLE 2026–2030" data-en="INSTITUTIONAL STRATEGY 2026–2030" data-ar="الاستراتيجية المؤسسية 2026–2030">STRATÉGIE INSTITUTIONNELLE 2026–2030</span>
-  <h1 data-fr="Programmes de formation" data-en="Training programmes" data-ar="برامج التكوين">Programmes de formation</h1>
-  <p data-fr="Des parcours et des actions de renforcement des capacités pour accompagner les enseignants, les formateurs, les encadreurs et les acteurs du système éducatif."
-     data-en="Training pathways and capacity-building activities to support teachers, trainers, supervisors and other education professionals."
-     data-ar="مسارات تكوينية وأنشطة لتعزيز القدرات ومواكبة المعلمين والمكونين والمشرفين وسائر الفاعلين في المنظومة التعليمية.">Des parcours et des actions de renforcement des capacités pour accompagner les enseignants, les formateurs, les encadreurs et les acteurs du système éducatif.</p>
- </div>
-</section>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <a href="index.html">CPRIT</a>
+      </div>
 
-<main>
- <section class="section">
-  <div class="kicker" data-fr="01 — ORIENTATION" data-en="01 — DIRECTION" data-ar="01 — التوجه">01 — ORIENTATION</div>
-  <h2 data-fr="Une offre de formation adaptée aux besoins éducatifs" data-en="Training suited to educational needs" data-ar="عرض تكويني يستجيب للاحتياجات التعليمية">Une offre de formation adaptée aux besoins éducatifs</h2>
-  <p data-fr="Dans le cadre de la Stratégie 2026–2030, les programmes de formation constituent le moyen opérationnel de développer les compétences des personnels éducatifs. Ils devront être conçus à partir de l’identification des besoins, des priorités nationales, des missions du CPRIT et des réalités des établissements scolaires. Ils pourront prendre différentes formes : formation initiale, formation continue, ateliers, stages, accompagnement pédagogique et formation à distance."
-     data-en="Within the 2026–2030 Strategy, training programmes are the operational means of developing the skills of education personnel. They should be designed around identified needs, national priorities, CPRIT's mandate and the realities of schools. They may take different forms: initial training, continuing professional development, workshops, placements, pedagogical support and distance learning."
-     data-ar="في إطار استراتيجية 2026–2030، تمثل برامج التكوين الوسيلة التنفيذية لتنمية كفاءات العاملين في قطاع التعليم. وينبغي تصميمها انطلاقاً من تحديد الاحتياجات والأولويات الوطنية ومهام المركز وواقع المؤسسات المدرسية. ويمكن أن تتخذ أشكالاً متعددة، منها التكوين الأساسي والتكوين المستمر وورش العمل والتدريب الميداني والمواكبة التربوية والتكوين عن بعد.">Dans le cadre de la Stratégie 2026–2030, les programmes de formation constituent le moyen opérationnel de développer les compétences des personnels éducatifs. Ils devront être conçus à partir de l’identification des besoins, des priorités nationales, des missions du CPRIT et des réalités des établissements scolaires. Ils pourront prendre différentes formes : formation initiale, formation continue, ateliers, stages, accompagnement pédagogique et formation à distance.</p>
- </section>
+      <div class="strategy-label">
+        Stratégie 2026–2030
+      </div>
+    </div>
+  </header>
 
- <section class="section">
-  <div class="kicker" data-fr="02 — PROGRAMMES PRIORITAIRES" data-en="02 — PRIORITY PROGRAMMES" data-ar="02 — البرامج ذات الأولوية">02 — PROGRAMMES PRIORITAIRES</div>
-  <h2 data-fr="Les domaines de formation proposés" data-en="Proposed training areas" data-ar="مجالات التكوين المقترحة">Les domaines de formation proposés</h2>
-  <div class="cards">
-   <article class="card"><div class="num">01</div><h3 data-fr="Formation initiale des personnels éducatifs" data-en="Initial training for education personnel" data-ar="التكوين الأساسي للعاملين في قطاع التعليم">Formation initiale des personnels éducatifs</h3><p data-fr="Préparer les futurs professionnels de l’éducation à l’exercice de leurs responsabilités en développant les connaissances et les compétences indispensables à leur métier." data-en="Prepare future education professionals for their responsibilities by developing the knowledge and skills required for their work." data-ar="إعداد الكوادر التعليمية المستقبلية لممارسة مسؤولياتها من خلال تنمية المعارف والكفاءات الضرورية لمهنتها.">Préparer les futurs professionnels de l’éducation à l’exercice de leurs responsabilités en développant les connaissances et les compétences indispensables à leur métier.</p><ul><li data-fr="Fondements de l’éducation et pédagogie générale" data-en="Foundations of education and general pedagogy" data-ar="أسس التربية والبيداغوجيا العامة">Fondements de l’éducation et pédagogie générale</li><li data-fr="Didactique des disciplines" data-en="Subject-specific teaching methods" data-ar="طرائق تدريس المواد">Didactique des disciplines</li><li data-fr="Pratique de classe et stages" data-en="Classroom practice and placements" data-ar="الممارسة الصفية والتدريب الميداني">Pratique de classe et stages</li></ul></article>
+  <main>
 
-   <article class="card"><div class="num">02</div><h3 data-fr="Perfectionnement et formation continue" data-en="Professional development and continuing training" data-ar="التطوير المهني والتكوين المستمر">Perfectionnement et formation continue</h3><p data-fr="Actualiser les connaissances et renforcer les pratiques professionnelles des personnels déjà en fonction." data-en="Update knowledge and strengthen the professional practices of personnel already in service." data-ar="تحديث المعارف وتعزيز الممارسات المهنية للعاملين الموجودين في الخدمة.">Actualiser les connaissances et renforcer les pratiques professionnelles des personnels déjà en fonction.</p><ul><li data-fr="Actualisation pédagogique et didactique" data-en="Pedagogical and didactic updates" data-ar="تحديث المعارف التربوية والتعليمية">Actualisation pédagogique et didactique</li><li data-fr="Gestion de classe et évaluation des apprentissages" data-en="Classroom management and learning assessment" data-ar="تدبير القسم وتقويم التعلمات">Gestion de classe et évaluation des apprentissages</li><li data-fr="Formation selon les besoins identifiés" data-en="Training based on identified needs" data-ar="التكوين وفق الاحتياجات المحددة">Formation selon les besoins identifiés</li></ul></article>
+    <nav class="breadcrumb" aria-label="Fil d'Ariane">
+      <a href="index.html">Accueil</a>
+      /
+      <a href="vision-strategique.html">Stratégie 2026–2030</a>
+      /
+      Programmes de formation
+    </nav>
 
-   <article class="card"><div class="num">03</div><h3 data-fr="Bilinguisme et compétences linguistiques" data-en="Bilingualism and language skills" data-ar="الثنائية اللغوية والكفاءات اللغوية">Bilinguisme et compétences linguistiques</h3><p data-fr="Renforcer les capacités linguistiques et pédagogiques nécessaires à l’enseignement et à la formation dans le contexte bilingue tchadien." data-en="Strengthen the language and teaching skills required for education and training in Chad's bilingual context." data-ar="تعزيز القدرات اللغوية والتربوية اللازمة للتعليم والتكوين في السياق التشادي الثنائي اللغة.">Renforcer les capacités linguistiques et pédagogiques nécessaires à l’enseignement et à la formation dans le contexte bilingue tchadien.</p><ul><li data-fr="Pratiques professionnelles en français et en arabe" data-en="Professional practices in French and Arabic" data-ar="الممارسات المهنية باللغتين الفرنسية والعربية">Pratiques professionnelles en français et en arabe</li><li data-fr="Méthodologies d’enseignement des langues" data-en="Language teaching methodologies" data-ar="منهجيات تدريس اللغات">Méthodologies d’enseignement des langues</li><li data-fr="Production de supports bilingues" data-en="Production of bilingual materials" data-ar="إنتاج موارد ثنائية اللغة">Production de supports bilingues</li></ul></article>
+    <article class="document">
 
-   <article class="card"><div class="num">04</div><h3 data-fr="Numérique éducatif et innovation" data-en="Educational technology and innovation" data-ar="التكنولوجيا التعليمية والابتكار">Numérique éducatif et innovation</h3><p data-fr="Accompagner les personnels éducatifs dans l’utilisation des outils numériques et l’adoption de démarches pédagogiques innovantes." data-en="Support education personnel in using digital tools and adopting innovative teaching approaches." data-ar="مواكبة العاملين في قطاع التعليم في استخدام الأدوات الرقمية واعتماد أساليب تربوية مبتكرة.">Accompagner les personnels éducatifs dans l’utilisation des outils numériques et l’adoption de démarches pédagogiques innovantes.</p><ul><li data-fr="Compétences numériques de base et avancées" data-en="Basic and advanced digital skills" data-ar="المهارات الرقمية الأساسية والمتقدمة">Compétences numériques de base et avancées</li><li data-fr="Création de ressources pédagogiques numériques" data-en="Creating digital learning resources" data-ar="إنشاء موارد تعليمية رقمية">Création de ressources pédagogiques numériques</li><li data-fr="Enseignement hybride et à distance" data-en="Blended and distance learning" data-ar="التعليم المدمج وعن بعد">Enseignement hybride et à distance</li></ul></article>
+      <h1>FORMATION</h1>
 
-   <article class="card"><div class="num">05</div><h3 data-fr="Encadrement et leadership éducatif" data-en="Educational supervision and leadership" data-ar="التأطير والقيادة التربوية">Encadrement et leadership éducatif</h3><p data-fr="Renforcer les capacités des responsables, encadreurs et équipes de direction en matière de pilotage pédagogique et d’accompagnement des établissements." data-en="Strengthen the capacities of managers, supervisors and leadership teams in pedagogical management and school support." data-ar="تعزيز قدرات المسؤولين والمشرفين وفرق الإدارة في مجال القيادة التربوية ومواكبة المؤسسات التعليمية.">Renforcer les capacités des responsables, encadreurs et équipes de direction en matière de pilotage pédagogique et d’accompagnement des établissements.</p><ul><li data-fr="Leadership et gestion des équipes" data-en="Leadership and team management" data-ar="القيادة وتدبير الفرق">Leadership et gestion des équipes</li><li data-fr="Supervision et accompagnement pédagogique" data-en="Pedagogical supervision and support" data-ar="الإشراف والمواكبة التربوية">Supervision et accompagnement pédagogique</li><li data-fr="Planification et gestion des établissements" data-en="School planning and management" data-ar="تخطيط المؤسسات وتدبيرها">Planification et gestion des établissements</li></ul></article>
+      <!-- FORMATION 1 -->
 
-   <article class="card"><div class="num">06</div><h3 data-fr="Inclusion et accompagnement des apprenants" data-en="Inclusion and learner support" data-ar="الإدماج ومواكبة المتعلمين">Inclusion et accompagnement des apprenants</h3><p data-fr="Développer des pratiques éducatives qui prennent en compte la diversité des apprenants et favorisent l’équité dans les apprentissages." data-en="Develop educational practices that take learner diversity into account and promote equity in learning." data-ar="تطوير ممارسات تعليمية تراعي تنوع المتعلمين وتعزز الإنصاف في التعلم.">Développer des pratiques éducatives qui prennent en compte la diversité des apprenants et favorisent l’équité dans les apprentissages.</p><ul><li data-fr="Pédagogie différenciée" data-en="Differentiated teaching" data-ar="التدريس المتمايز">Pédagogie différenciée</li><li data-fr="Prévention des difficultés d’apprentissage" data-en="Prevention of learning difficulties" data-ar="الوقاية من صعوبات التعلم">Prévention des difficultés d’apprentissage</li><li data-fr="Éducation inclusive et égalité des chances" data-en="Inclusive education and equal opportunities" data-ar="التعليم الدامج وتكافؤ الفرص">Éducation inclusive et égalité des chances</li></ul></article>
+      <section class="training">
 
-   <article class="card"><div class="num">07</div><h3 data-fr="Recherche pédagogique et innovation" data-en="Pedagogical research and innovation" data-ar="البحث التربوي والابتكار">Recherche pédagogique et innovation</h3><p data-fr="Encourager l’analyse des pratiques, la recherche appliquée et le partage d’expériences pour répondre aux défis éducatifs." data-en="Encourage practice analysis, applied research and experience-sharing to address educational challenges." data-ar="تشجيع تحليل الممارسات والبحث التطبيقي وتبادل الخبرات لمواجهة التحديات التعليمية.">Encourager l’analyse des pratiques, la recherche appliquée et le partage d’expériences pour répondre aux défis éducatifs.</p><ul><li data-fr="Analyse des pratiques professionnelles" data-en="Analysis of professional practices" data-ar="تحليل الممارسات المهنية">Analyse des pratiques professionnelles</li><li data-fr="Initiation à la recherche en éducation" data-en="Introduction to educational research" data-ar="مدخل إلى البحث في التربية">Initiation à la recherche en éducation</li><li data-fr="Capitalisation des expériences" data-en="Documentation of experiences" data-ar="توثيق التجارب والاستفادة منها">Capitalisation des expériences</li></ul></article>
+        <h2>Formation des Cadres Francophones en Arabe</h2>
 
-   <article class="card"><div class="num">08</div><h3 data-fr="Formation des formateurs" data-en="Training of trainers" data-ar="تكوين المكونين">Formation des formateurs</h3><p data-fr="Constituer et renforcer les compétences d’un réseau de formateurs capables de concevoir, d’animer et d’évaluer des actions de formation." data-en="Build and strengthen a network of trainers able to design, deliver and evaluate training activities." data-ar="بناء وتعزيز كفاءات شبكة من المكونين القادرين على تصميم وتنشيط وتقييم أنشطة التكوين.">Constituer et renforcer les compétences d’un réseau de formateurs capables de concevoir, d’animer et d’évaluer des actions de formation.</p><ul><li data-fr="Ingénierie de formation" data-en="Training engineering" data-ar="هندسة التكوين">Ingénierie de formation</li><li data-fr="Techniques d’animation et de facilitation" data-en="Facilitation and training techniques" data-ar="تقنيات التنشيط والتيسير">Techniques d’animation et de facilitation</li><li data-fr="Évaluation des acquis de formation" data-en="Assessment of training outcomes" data-ar="تقييم مكتسبات التكوين">Évaluation des acquis de formation</li></ul></article>
-  </div>
- </section>
+        <ul>
+          <li>
+            <strong>Objectif :</strong>
+            Former des cadres francophones compétents en langue arabe pour promouvoir le bilinguisme et la coopération régionale.
+          </li>
 
- <section class="section">
-  <div class="kicker" data-fr="03 — DÉMARCHE DE MISE EN ŒUVRE" data-en="03 — IMPLEMENTATION APPROACH" data-ar="03 — منهجية التنفيذ">03 — DÉMARCHE DE MISE EN ŒUVRE</div>
-  <h2 data-fr="Du besoin de formation à l’évaluation des résultats" data-en="From training needs to evaluation of results" data-ar="من تحديد احتياجات التكوين إلى تقييم النتائج">Du besoin de formation à l’évaluation des résultats</h2>
-  <p data-fr="La mise en œuvre des programmes suivra une démarche structurée afin de garantir leur pertinence, leur qualité et leur amélioration continue."
-     data-en="Programme implementation will follow a structured approach to ensure relevance, quality and continuous improvement."
-     data-ar="سيتم تنفيذ البرامج وفق منهجية منظمة لضمان ملاءمتها وجودتها وتحسينها المستمر.">La mise en œuvre des programmes suivra une démarche structurée afin de garantir leur pertinence, leur qualité et leur amélioration continue.</p>
-  <div class="steps">
-   <div class="step"><strong data-fr="1. Identifier" data-en="1. Identify" data-ar="1. تحديد">1. Identifier</strong><p data-fr="Analyser les besoins des publics et des structures éducatives." data-en="Analyse the needs of learners and educational institutions." data-ar="تحليل احتياجات المستفيدين والمؤسسات التعليمية.">Analyser les besoins des publics et des structures éducatives.</p></div>
-   <div class="step"><strong data-fr="2. Concevoir" data-en="2. Design" data-ar="2. التصميم">2. Concevoir</strong><p data-fr="Définir les objectifs, contenus, méthodes et ressources." data-en="Define objectives, content, methods and resources." data-ar="تحديد الأهداف والمضامين والأساليب والموارد.">Définir les objectifs, contenus, méthodes et ressources.</p></div>
-   <div class="step"><strong data-fr="3. Réaliser" data-en="3. Deliver" data-ar="3. التنفيذ">3. Réaliser</strong><p data-fr="Organiser les sessions et accompagner les participants." data-en="Organise sessions and support participants." data-ar="تنظيم الدورات ومواكبة المشاركين.">Organiser les sessions et accompagner les participants.</p></div>
-   <div class="step"><strong data-fr="4. Évaluer" data-en="4. Evaluate" data-ar="4. التقييم">4. Évaluer</strong><p data-fr="Mesurer les acquis, recueillir les retours et améliorer les programmes." data-en="Assess learning, collect feedback and improve programmes." data-ar="قياس المكتسبات وجمع الملاحظات وتحسين البرامج.">Mesurer les acquis, recueillir les retours et améliorer les programmes.</p></div>
-  </div>
- </section>
+          <li>
+            <strong>Public cible :</strong>
+            Cadres de l'administration publique, enseignants et formateurs, professionnels du secteur privé, étudiants universitaires, jeunes professionnels.
+          </li>
 
- <section class="section">
-  <div class="kicker" data-fr="04 — MODALITÉS" data-en="04 — DELIVERY METHODS" data-ar="04 — صيغ التنفيذ">04 — MODALITÉS</div>
-  <h2 data-fr="Des formats diversifiés et complémentaires" data-en="Diverse and complementary formats" data-ar="صيغ متنوعة ومتكاملة">Des formats diversifiés et complémentaires</h2>
-  <div class="note" data-fr="Selon les besoins, les ressources disponibles et les publics concernés, les programmes pourront être organisés en présentiel, à distance ou en format hybride. Ils pourront comprendre des cours, des ateliers pratiques, des stages, des conférences, des communautés de pratiques et des activités d’accompagnement sur le terrain."
-       data-en="Depending on needs, available resources and target groups, programmes may be delivered face-to-face, remotely or in blended formats. They may include courses, practical workshops, placements, conferences, communities of practice and on-site support activities."
-       data-ar="وفقاً للاحتياجات والموارد المتاحة والفئات المستهدفة، يمكن تنظيم البرامج حضورياً أو عن بعد أو بصيغة مدمجة. وقد تشمل دروساً وورشات تطبيقية وتدريبات ميدانية وندوات ومجموعات للممارسة المهنية وأنشطة للمواكبة الميدانية.">Selon les besoins, les ressources disponibles et les publics concernés, les programmes pourront être organisés en présentiel, à distance ou en format hybride. Ils pourront comprendre des cours, des ateliers pratiques, des stages, des conférences, des communautés de pratiques et des activités d’accompagnement sur le terrain.</div>
- </section>
+          <li>
+            <strong>Contenu :</strong>
+            Arabe moderne standard, arabe administratif et commercial, communication interculturelle, traduction et interprétation, littérature et culture arabe.
+          </li>
 
- <section class="section">
-  <div class="kicker" data-fr="05 — QUALITÉ ET SUIVI" data-en="05 — QUALITY AND MONITORING" data-ar="05 — الجودة والمتابعة">05 — QUALITÉ ET SUIVI</div>
-  <h2 data-fr="Assurer la qualité et mesurer les effets des formations" data-en="Ensure quality and assess training outcomes" data-ar="ضمان الجودة وقياس أثر التكوين">Assurer la qualité et mesurer les effets des formations</h2>
-  <p data-fr="Chaque programme devra disposer d’objectifs pédagogiques clairement définis, de contenus adaptés, de formateurs qualifiés et de modalités d’évaluation. Le suivi portera notamment sur la participation, les acquis, la satisfaction des bénéficiaires et, lorsque cela est possible, le transfert des compétences dans les pratiques professionnelles. Les calendriers, volumes horaires, effectifs et objectifs chiffrés seront précisés dans les plans opérationnels validés par le Centre."
-     data-en="Each programme should have clearly defined learning objectives, appropriate content, qualified trainers and assessment methods. Monitoring will cover participation, learning outcomes, beneficiary feedback and, where possible, the transfer of skills into professional practice. Schedules, training hours, participant numbers and quantified targets will be specified in the operational plans approved by the Centre."
-     data-ar="ينبغي أن يتضمن كل برنامج أهدافاً تعليمية محددة بوضوح ومضامين ملائمة ومكونين مؤهلين ووسائل للتقييم. وستشمل المتابعة المشاركة والمكتسبات ورضا المستفيدين، وعند الإمكان، توظيف الكفاءات في الممارسات المهنية. وسيتم تحديد الجداول الزمنية والساعات التكوينية وأعداد المشاركين والأهداف الرقمية ضمن الخطط التنفيذية التي يعتمدها المركز.">Chaque programme devra disposer d’objectifs pédagogiques clairement définis, de contenus adaptés, de formateurs qualifiés et de modalités d’évaluation. Le suivi portera notamment sur la participation, les acquis, la satisfaction des bénéficiaires et, lorsque cela est possible, le transfert des compétences dans les pratiques professionnelles. Les calendriers, volumes horaires, effectifs et objectifs chiffrés seront précisés dans les plans opérationnels validés par le Centre.</p>
- </section>
+          <li>
+            <strong>Méthodologie :</strong>
+            Cours théoriques et pratiques, immersion linguistique, échanges avec des locuteurs natifs, ressources multimédias, évaluation continue.
+          </li>
 
- <section class="section">
-  <div class="kicker" data-fr="06 — NAVIGATION" data-en="06 — NAVIGATION" data-ar="06 — التصفح">06 — NAVIGATION</div>
-  <h2 data-fr="Les autres composantes de la stratégie" data-en="Other components of the strategy" data-ar="المكونات الأخرى للاستراتيجية">Les autres composantes de la stratégie</h2>
-  <div class="links">
-   <a href="vision-strategique.html"><small>01</small><span data-fr="Vision et objectif général →" data-en="Vision and overall objective →" data-ar="الرؤية والهدف العام ←">Vision et objectif général →</span></a>
-   <a href="objectifs-specifiques.html"><small>02</small><span data-fr="Objectifs spécifiques →" data-en="Specific objectives →" data-ar="الأهداف المحددة ←">Objectifs spécifiques →</span></a>
-   <a href="axes-strategiques.html"><small>03</small><span data-fr="Axes stratégiques →" data-en="Strategic priorities →" data-ar="المحاور الاستراتيجية ←">Axes stratégiques →</span></a>
-  </div>
- </section>
-</main>
-<footer>
- <div data-fr="CPRIT — Centre pédagogique régional de l’ICESCO au Tchad" data-en="CPRIT — ICESCO Regional Pedagogical Centre in Chad" data-ar="المركز التربوي الإقليمي للإيسيسكو في تشاد">CPRIT — Centre pédagogique régional de l’ICESCO au Tchad</div>
- © 2026 CPRIT — <span data-fr="Tous droits réservés" data-en="All rights reserved" data-ar="جميع الحقوق محفوظة">Tous droits réservés</span>
-</footer>
-<script>
-(function(){
- const selector=document.getElementById("lang");
- function setLanguage(lang){
-  document.documentElement.lang=lang;
-  document.documentElement.dir=lang==="ar"?"rtl":"ltr";
-  document.querySelectorAll("[data-fr]").forEach(el=>{
-   const value=el.getAttribute("data-"+lang);
-   if(value!==null) el.textContent=value;
-  });
-  selector.value=lang;
- }
- selector.addEventListener("change",()=>setLanguage(selector.value));
- setLanguage("fr");
-})();
-</script>
+          <li>
+            <strong>Durée :</strong>
+            3 à 12 mois selon le niveau et le programme.
+          </li>
+        </ul>
+
+      </section>
+
+      <!-- FORMATION 2 -->
+
+      <section class="training">
+
+        <h2>Formation des Instituteurs Bacheliers Bilingues</h2>
+
+        <ul>
+          <li>
+            <strong>Objectif :</strong>
+            Former des instituteurs compétents en enseignement bilingue (arabe-français) pour améliorer la qualité de l'éducation de base.
+          </li>
+
+          <li>
+            <strong>Public cible :</strong>
+            Bacheliers souhaitant devenir instituteurs, instituteurs en exercice cherchant à améliorer leurs compétences, formateurs d'enseignants.
+          </li>
+
+          <li>
+            <strong>Contenu :</strong>
+            Pédagogie de l'enseignement bilingue, didactique du français et de l'arabe, développement de l'enfant et apprentissage, gestion de classe inclusive, intégration des TIC, évaluation des apprentissages.
+          </li>
+
+          <li>
+            <strong>Méthodologie :</strong>
+            Cours théoriques et pratiques, stages en écoles, travaux de groupe et projets, mentorat, évaluation des compétences pédagogiques.
+          </li>
+
+          <li>
+            <strong>Durée :</strong>
+            24 mois.
+          </li>
+        </ul>
+
+      </section>
+
+      <!-- FORMATION 3 -->
+
+      <section class="training">
+
+        <h2>Formations en TIC (Basic et Avancé)</h2>
+
+        <ul>
+          <li>
+            <strong>Objectif :</strong>
+            Développer les compétences numériques de base et avancées pour favoriser l'intégration des technologies dans l'éducation et le travail.
+          </li>
+
+          <li>
+            <strong>Public cible :</strong>
+            Enseignants, formateurs, étudiants, jeunes, professionnels en reconversion, administrateurs, gestionnaires, femmes.
+          </li>
+
+          <li>
+            <strong>Contenu :</strong>
+            Utilisation de l'ordinateur, traitement de texte (Word, LibreOffice), tableurs (Excel, Calc), présentation (PowerPoint, Impress), Internet et email, sécurité informatique, programmation et développement web, bases de données, graphisme, montage vidéo, cybersécurité, intelligence artificielle et données, gestion de projets numériques.
+          </li>
+
+          <li>
+            <strong>Méthodologie :</strong>
+            Cours théoriques et pratiques, travaux sur ordinateur, projets concrets, apprentissage par projet, certification professionnelle.
+          </li>
+
+          <li>
+            <strong>Durée :</strong>
+            1 à 6 mois selon le niveau et le programme.
+          </li>
+        </ul>
+
+      </section>
+
+      <!-- FORMATION 4 -->
+
+      <section class="training">
+
+        <h2>Formations en Entrepreneuriat des Jeunes</h2>
+
+        <ul>
+          <li>
+            <strong>Objectif :</strong>
+            Développer l'esprit entrepreneurial et les compétences de gestion d'entreprise chez les jeunes pour favoriser la création d'emplois et la croissance économique.
+          </li>
+
+          <li>
+            <strong>Public cible :</strong>
+            Jeunes (15-35 ans), étudiants, demandeurs d'emploi, jeunes entrepreneurs en herbe, jeunes femmes cherchant l'autonomie économique.
+          </li>
+
+          <li>
+            <strong>Contenu :</strong>
+            Esprit entrepreneurial, identification d'opportunités, élaboration de plans d'affaires, gestion financière et comptabilité, marketing et vente, gestion des ressources humaines, négociation, gestion des risques, accès au financement, formalisation d'entreprise.
+          </li>
+
+          <li>
+            <strong>Méthodologie :</strong>
+            Cours théoriques et études de cas, ateliers participatifs, mentorat par des entrepreneurs expérimentés, plans d'affaires réels, simulations, visites d'entreprises.
+          </li>
+
+          <li>
+            <strong>Durée :</strong>
+            2 à 6 mois.
+          </li>
+        </ul>
+
+      </section>
+
+      <!-- FORMATION 5 -->
+
+      <section class="training">
+
+        <h2>Formations en Leadership et Autonomisation des Femmes</h2>
+
+        <ul>
+          <li>
+            <strong>Objectif :</strong>
+            Développer les compétences de leadership chez les femmes pour favoriser leur participation aux processus décisionnels et leur autonomisation.
+          </li>
+
+          <li>
+            <strong>Public cible :</strong>
+            Femmes leaders actuelles et potentielles, femmes entrepreneurs, femmes dans l'administration et les organisations, jeunes femmes, femmes dans les communautés locales.
+          </li>
+
+          <li>
+            <strong>Contenu :</strong>
+            Concepts et styles de leadership, leadership transformationnel, prise de décision, communication efficace, gestion des conflits, négociation, gestion du temps, confiance en soi, réseautage, droits des femmes et égalité des sexes, entrepreneuriat féminin.
+          </li>
+
+          <li>
+            <strong>Méthodologie :</strong>
+            Cours théoriques et pratiques, ateliers interactifs, jeux de rôle, mentorat par des femmes leaders, études de cas, coaching individuel.
+          </li>
+
+          <li>
+            <strong>Durée :</strong>
+            2 à 6 mois.
+          </li>
+        </ul>
+
+      </section>
+
+      <!-- FORMATION 6 -->
+
+      <section class="training">
+
+        <h2>Sensibilisation à la Paix et à la Cohabitation Pacifique</h2>
+
+        <ul>
+          <li>
+            <strong>Objectif :</strong>
+            Promouvoir la paix, la tolérance et la cohabitation pacifique pour renforcer la cohésion sociale et prévenir les conflits.
+          </li>
+
+          <li>
+            <strong>Public cible :</strong>
+            Étudiants, jeunes, enseignants, formateurs, leaders communautaires, organisations de la société civile, autorités locales, population générale.
+          </li>
+
+          <li>
+            <strong>Contenu :</strong>
+            Concepts de paix et de conflit, causes et conséquences, prévention, résolution pacifique, dialogue interculturel et interreligieux, tolérance, droits humains, citoyenneté, justice et réconciliation.
+          </li>
+
+          <li>
+            <strong>Méthodologie :</strong>
+            Ateliers, séminaires, débats, jeux de rôle, films et documentaires, études de cas, témoignages, activités communautaires, campagnes de sensibilisation.
+          </li>
+
+          <li>
+            <strong>Durée :</strong>
+            Ateliers d'une journée à plusieurs semaines avec des soirées culturelles.
+          </li>
+        </ul>
+
+      </section>
+
+    </article>
+
+  </main>
+
+  <footer>
+    CPRIT — Centre Pédagogique Régional de l’ICESCO au Tchad
+  </footer>
+
 </body>
 </html>
