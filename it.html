@@ -2,7 +2,7 @@
 <html lang="fr"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
 <title>Espace IT | CPRIT</title>
-<link rel="stylesheet" href="styles.css?v=9">
+<link rel="stylesheet" href="styles.css?v=11">
 <style>
 body{background:var(--bg)}.wrap{max-width:900px;margin:26px auto;padding:0 4%}
 .box{background:#fff;border:1px solid var(--border);border-radius:12px;padding:22px;box-shadow:0 7px 24px rgba(6,75,53,.06);margin-bottom:18px}
@@ -16,7 +16,7 @@ textarea{min-height:170px;resize:vertical}label{font-weight:700;font-size:14px;c
 .post .t{flex:1;min-width:0}.post .t b{display:block;overflow-wrap:anywhere}.post small{color:var(--muted)}
 .mini{border:1px solid var(--green);background:#fff;color:var(--dark);padding:6px 12px;border-radius:16px;font-weight:700;cursor:pointer;font-size:13px}
 .mini.red{border-color:#b00020;color:#b00020}
-#preview{max-width:100%;max-height:220px;border-radius:8px;margin-bottom:12px}
+.pic{display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--border)}.pic img{width:90px;height:68px;object-fit:cover;border-radius:6px;flex:none}.pc{flex:1;min-width:0}.pc input{margin:0 0 6px}.pb{display:flex;gap:6px;flex-wrap:wrap}.mini:disabled{opacity:.4;cursor:default}
 .pw{display:flex;align-items:center;box-sizing:border-box;width:100%;background:#fff;border:1px solid #C9DCD0;border-radius:8px;transition:border-color .2s,box-shadow .2s}
 .pw:focus-within{border-color:#087A4B;box-shadow:0 0 0 3px rgba(8,122,75,.15)}
 .pw input{flex:1 1 auto;min-width:0;width:auto!important;margin:0!important;border:0!important;background:transparent!important;box-shadow:none!important;outline:none!important}
@@ -36,11 +36,12 @@ textarea{min-height:170px;resize:vertical}label{font-weight:700;font-size:14px;c
   <div class="box"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center"><h3 style="font-family:Georgia,serif;color:var(--dark)">Nouvelle publication</h3><button class="mini" id="out">Déconnexion</button></div>
    <label>Titre</label><input id="title" maxlength="200" placeholder="Titre de la publication">
    <label>Texte</label><textarea id="body" placeholder="Écrivez votre texte ici…"></textarea>
-   <label>Image (facultative, JPG/PNG/WebP)</label><input id="img" type="file" accept="image/jpeg,image/png,image/webp">
-   <img id="preview" class="hide" alt="">
+   <label>Photos (facultatives, jusqu'à 12) — chaque photo peut avoir son commentaire</label><input id="img" type="file" accept="image/jpeg,image/png,image/webp" multiple>
+   <div id="pics"></div>
    <div class="chk"><input id="pub" type="checkbox" checked><label for="pub" style="font-weight:600">Publier tout de suite sur le site</label></div>
-   <button id="send" class="btn btn-solid" style="border:0;cursor:pointer">Publier</button><p id="msg" class="err"></p></div>
+   <button id="send" class="btn btn-solid" style="border:0;cursor:pointer">Publier</button> <button id="cancel" class="mini hide" type="button">Annuler la modification</button><p id="msg" class="err"></p></div>
   <div class="box"><h3 style="font-family:Georgia,serif;color:var(--dark)">Publications existantes</h3><div id="list"></div></div>
+  <div class="box"><h3 style="font-family:Georgia,serif;color:var(--dark)">Messages reçus (formulaire de contact)</h3><div id="inbox"></div></div>
  </div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="supabase-config.js"></script>
@@ -62,9 +63,25 @@ function addEye(input){
 }
 const $ = id => document.getElementById(id);
 const sb = supabase.createClient(new URL(SUPABASE_URL.trim()).origin, SUPABASE_ANON_KEY.trim());
-const B = "site-images";
+const B = "site-images"; let editing = null; let pics = []; // pics : { file?, id?, path?, url, caption }
 const h = (t, x, c) => { const e = document.createElement(t); if (x != null) e.textContent = x; if (c) e.className = c; return e; };
 const imgUrl = p => sb.storage.from(B).getPublicUrl(p).data.publicUrl;
+
+function renderPics(){
+  const box = $("pics"); box.replaceChildren();
+  pics.forEach((p, k) => {
+    const row = h("div", null, "pic"), im = h("img"), mid = h("div", null, "pc"), bar = h("div", null, "pb");
+    im.src = p.url; im.alt = "";
+    const cap = document.createElement("input"); cap.placeholder = "Commentaire de cette photo (facultatif)"; cap.maxLength = 600; cap.value = p.caption; cap.oninput = () => { p.caption = cap.value; };
+    const up = h("button", "↑", "mini"), dn = h("button", "↓", "mini"), rm = h("button", "Retirer", "mini red");
+    up.type = dn.type = rm.type = "button"; up.disabled = k === 0; dn.disabled = k === pics.length - 1;
+    up.onclick = () => { [pics[k - 1], pics[k]] = [pics[k], pics[k - 1]]; renderPics(); };
+    dn.onclick = () => { [pics[k + 1], pics[k]] = [pics[k], pics[k + 1]]; renderPics(); };
+    rm.onclick = () => { if (p.file) URL.revokeObjectURL(p.url); pics.splice(k, 1); renderPics(); };
+    bar.append(up, dn, rm); mid.append(cap, bar); row.append(im, mid); box.append(row);
+  });
+}
+function stopEdit(){ editing = null; pics.forEach(p => p.file && URL.revokeObjectURL(p.url)); pics = []; renderPics(); $("send").textContent = "Publier"; $("cancel").classList.add("hide"); $("title").value = ""; $("body").value = ""; $("img").value = ""; $("pub").checked = true; }
 
 async function start(){
   const { data:{ session } } = await sb.auth.getSession();
@@ -76,12 +93,14 @@ async function start(){
 $("go").onclick = async () => {
   $("lerr").textContent = "";
   const { error } = await sb.auth.signInWithPassword({ email:$("email").value.trim(), password:$("pass").value });
-  if (error) $("lerr").textContent = /invalid login/i.test(error.message) ? "E-mail ou mot de passe incorrect." : "Connexion impossible : " + error.message; else start();
+  if (error) $("lerr").textContent = /invalid login/i.test(error.message) ? "E-mail ou mot de passe incorrect." : "Connexion impossible pour le moment. Réessayez plus tard."; else start();
 };
 $("out").onclick = async () => { await sb.auth.signOut(); start(); };
 
-$("img").onchange = e => { const f = e.target.files[0], p = $("preview");
-  if (!f) return p.classList.add("hide"); p.src = URL.createObjectURL(f); p.classList.remove("hide"); };
+$("img").onchange = e => {
+  for (const f of e.target.files) { if (pics.length >= 12) break; pics.push({ file:f, url:URL.createObjectURL(f), caption:"" }); }
+  e.target.value = ""; renderPics();
+};
 
 function shrink(file){ return new Promise((res, rej) => {
   const i = new Image(); i.onload = () => { const r = Math.min(1, 1600 / Math.max(i.width, i.height)), c = document.createElement("canvas");
@@ -95,33 +114,77 @@ $("send").onclick = async () => {
   if (!title || !body) return msg.textContent = "Le titre et le texte sont obligatoires.";
   $("send").disabled = true; msg.className = "ok"; msg.textContent = "Publication en cours…";
   try {
-    let path = null; const f = $("img").files[0];
-    if (f) { const blob = await shrink(f); path = Date.now() + "-" + Math.random().toString(36).slice(2, 8) + ".jpg";
-      const up = await sb.storage.from(B).upload(path, blob, { contentType:"image/jpeg" }); if (up.error) throw up.error; }
-    const { error } = await sb.from("site_posts").insert({ title, body, image_path:path, published:$("pub").checked });
-    if (error) throw error;
-    $("title").value = ""; $("body").value = ""; $("img").value = ""; $("preview").classList.add("hide");
-    msg.textContent = "Publication enregistrée."; load();
-  } catch (e) { msg.className = "err"; msg.textContent = "Échec : " + (e.message || e); }
+    let postId;
+    if (editing) {
+      const { error } = await sb.from("site_posts").update({ title, body, published:$("pub").checked }).eq("id", editing.id); if (error) throw error;
+      postId = editing.id;
+      const kept = new Set(pics.filter(p => p.id).map(p => p.id));
+      const gone = (editing.site_post_images || []).filter(x => !kept.has(x.id));
+      if (gone.length) {
+        await sb.from("site_post_images").delete().in("id", gone.map(x => x.id));
+        await sb.storage.from(B).remove(gone.map(x => x.image_path));
+      }
+    } else {
+      const { data, error } = await sb.from("site_posts").insert({ title, body, published:$("pub").checked }).select("id").single(); if (error) throw error;
+      postId = data.id;
+    }
+    for (let k = 0; k < pics.length; k++) {
+      const p = pics[k], caption = p.caption.trim();
+      if (p.id) {
+        const { error } = await sb.from("site_post_images").update({ caption, position:k }).eq("id", p.id); if (error) throw error;
+      } else {
+        msg.textContent = "Envoi de la photo " + (k + 1) + " / " + pics.length + "…";
+        const blob = await shrink(p.file), path = Date.now() + "-" + k + "-" + Math.random().toString(36).slice(2, 8) + ".jpg";
+        const up = await sb.storage.from(B).upload(path, blob, { contentType:"image/jpeg" }); if (up.error) throw up.error;
+        const { error } = await sb.from("site_post_images").insert({ post_id:postId, image_path:path, caption, position:k }); if (error) throw error;
+      }
+    }
+    stopEdit(); msg.className = "ok"; msg.textContent = "Publication enregistrée."; load();
+  } catch (e) { msg.className = "err"; console.error(e); msg.textContent = "La publication a échoué. Réessayez ou contactez l'administrateur."; }
   $("send").disabled = false;
 };
 
 async function load(){
   const L = $("list"); L.replaceChildren();
-  const { data, error } = await sb.from("site_posts").select("id,title,image_path,published,created_at").order("created_at", { ascending:false });
+  const { data, error } = await sb.from("site_posts").select("id,title,body,published,created_at,site_post_images(id,image_path,caption,position)").order("created_at", { ascending:false });
   if (error) return L.append(h("p", "Erreur de chargement.", "err"));
   if (!data.length) L.append(h("p", "Aucune publication."));
   data.forEach(p => {
-    const row = h("div", null, "post"), t = h("div", null, "t");
-    const im = h("img"); if (p.image_path) im.src = imgUrl(p.image_path); else im.style.visibility = "hidden";
-    t.append(h("b", p.title), h("small", new Date(p.created_at).toLocaleDateString("fr-FR") + " • " + (p.published ? "Publié" : "Masqué")));
+    const imgs = (p.site_post_images || []).slice().sort((a, b) => a.position - b.position);
+    const row = h("div", null, "post"), t = h("div", null, "t"), im = h("img");
+    if (imgs.length) im.src = imgUrl(imgs[0].image_path); else im.style.visibility = "hidden";
+    t.append(h("b", p.title), h("small", new Date(p.created_at).toLocaleDateString("fr-FR") + " • " + (p.published ? "Publié" : "Masqué") + " • " + imgs.length + " photo(s)"));
     const tog = h("button", p.published ? "Masquer" : "Publier", "mini");
     tog.onclick = async () => { await sb.from("site_posts").update({ published:!p.published }).eq("id", p.id); load(); };
+    const ed = h("button", "Modifier", "mini");
+    ed.onclick = () => {
+      stopEdit(); editing = p; $("title").value = p.title; $("body").value = p.body; $("pub").checked = p.published;
+      pics = imgs.map(x => ({ id:x.id, path:x.image_path, url:imgUrl(x.image_path), caption:x.caption || "" }));
+      renderPics(); $("send").textContent = "Enregistrer les modifications"; $("cancel").classList.remove("hide"); window.scrollTo({ top:0, behavior:"smooth" });
+    };
     const del = h("button", "Supprimer", "mini red");
-    del.onclick = async () => { if (!confirm("Supprimer définitivement cette publication ?")) return;
-      if (p.image_path) await sb.storage.from(B).remove([p.image_path]);
+    del.onclick = async () => { if (!confirm("Supprimer définitivement cette publication et ses photos ?")) return;
+      if (imgs.length) await sb.storage.from(B).remove(imgs.map(x => x.image_path));
       await sb.from("site_posts").delete().eq("id", p.id); load(); };
-    row.append(im, t, tog, del); L.append(row);
+    row.append(im, t, ed, tog, del); L.append(row);
+  });
+}
+$("cancel").onclick = stopEdit;
+async function loadInbox(){
+  const L = $("inbox"); L.replaceChildren();
+  const { data, error } = await sb.from("contact_messages").select("*").order("created_at", { ascending:false }).limit(50);
+  if (error) return L.append(h("p", "Erreur de chargement.", "err"));
+  if (!data.length) L.append(h("p", "Aucun message."));
+  data.forEach(m => {
+    const row = h("div", null, "post"), t = h("div", null, "t");
+    const a = h("a", m.email); a.href = "mailto:" + encodeURIComponent(m.email).replace("%40", "@");
+    t.append(h("b", m.name + (m.subject ? " — " + m.subject : "")), a, h("small", " • " + new Date(m.created_at).toLocaleString("fr-FR") + " • " + (m.handled ? "Traité" : "Nouveau")), h("p", m.message));
+    t.lastChild.style.cssText = "white-space:pre-line;margin-top:6px";
+    const ok = h("button", m.handled ? "Non traité" : "Traité", "mini");
+    ok.onclick = async () => { await sb.from("contact_messages").update({ handled:!m.handled }).eq("id", m.id); loadInbox(); };
+    const del = h("button", "Supprimer", "mini red");
+    del.onclick = async () => { if (confirm("Supprimer ce message ?")) { await sb.from("contact_messages").delete().eq("id", m.id); loadInbox(); } };
+    row.append(t, ok, del); L.append(row);
   });
 }
 addEye($("pass")); start();
