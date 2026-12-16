@@ -165,4 +165,4 @@ a.link-card:hover{border-color:var(--green)}
 .lb button{position:absolute;border:0;background:rgba(255,255,255,.14);color:#fff;cursor:pointer;border-radius:50%;width:46px;height:46px;font-size:28px;line-height:1}
 .lb button:hover{background:rgba(255,255,255,.3)}
 .lb-x{top:10px;right:12px}.lb-p{left:10px;top:50%;transform:translateY(-50%)}.lb-n{right:10px;top:50%;transform:translateY(-50%)}
-
+.pslider .slide img.fit{object-fit:contain;background:#0b1626}

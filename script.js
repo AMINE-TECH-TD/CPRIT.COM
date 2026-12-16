@@ -36,6 +36,24 @@ Object.assign(T.ar, {"cfTitle": "راسلونا", "cfName": "اسمك", "cfEmail
 Object.assign(T.fr, {"cfOk": "Merci, votre message a été envoyé.", "cfBad": "Envoi impossible. Réessayez ou appelez-nous.", "cfFill": "Veuillez indiquer votre nom, un e-mail valide et votre message.", "cfWait": "Veuillez patienter un instant avant d'envoyer un autre message."});
 const titles = { fr: "CPRIT | Centre pédagogique régional de l'ICESCO au Tchad", en: "CPRIT | ICESCO Regional Pedagogical Centre in Chad", ar: "CPRIT | المركز التربوي الإقليمي للإيسيسكو في تشاد" };
 
+let postsView = [];
+/* Affiche chaque publication dans la langue du site (repli : français) */
+function localizePosts() {
+  const lang = document.documentElement.lang || "fr";
+  const pick = (o, fb) => (o && typeof o[lang] === "string" && o[lang].trim()) || fb;
+  postsView.forEach(v => {
+    const p = v.p;
+    v.dateEl.textContent = new Date(p.created_at).toLocaleDateString(lang);
+    v.titleEl.textContent = pick(p.title_i18n, p.title);
+    v.bodyEl.textContent = pick(p.body_i18n, p.body);
+    v.caps.forEach(c => {
+      const t = pick(c.x.caption_i18n, c.x.caption || "");
+      c.cp.textContent = t; c.cp.style.display = t ? "" : "none";
+      c.im.dataset.cap = t; c.im.alt = t || v.titleEl.textContent;
+    });
+  });
+}
+
 function setLanguage(lang) {
   const l = T[lang] ? lang : "fr", dict = T[l];
   document.documentElement.lang = l;
@@ -47,6 +65,7 @@ function setLanguage(lang) {
   });
   document.title = titles[l];
   document.getElementById("languageSelect").value = l;
+  localizePosts();
   try { localStorage.setItem("cprit_language", l); } catch (e) {}
 }
 window.CPRITLanguage = { get: () => { try { return localStorage.getItem("cprit_language") || "fr"; } catch (e) { return "fr"; } }, set: setLanguage };
@@ -140,23 +159,20 @@ document.addEventListener("DOMContentLoaded", () => {
   if (pg && window.supabase && typeof SUPABASE_URL !== "undefined") {
     try {
       const origin = new URL(SUPABASE_URL.trim()).origin, cl = window.supabase.createClient(origin, SUPABASE_ANON_KEY.trim());
-      cl.from("site_posts").select("id,title,body,created_at,site_post_images(image_path,caption,position)").eq("published", true).order("created_at", { ascending: false }).limit(6)
+      cl.from("site_posts").select("id,title,body,title_i18n,body_i18n,created_at,site_post_images(image_path,caption,caption_i18n,fit_contain,position)").eq("published", true).order("created_at", { ascending: false }).limit(6)
         .then(({ data }) => {
           if (!data || !data.length) return;
-          const lang = document.documentElement.lang || "fr";
           const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
           data.forEach(p => {
-            const c = el("article", "card post-card");
+            const c = el("article", "card post-card"), view = { p, dateEl: el("span", "tag"), titleEl: el("h3"), bodyEl: el("p", "post-body"), caps: [] };
             const imgs = (p.site_post_images || []).slice().sort((a, b) => a.position - b.position);
             if (imgs.length) {
               const sl = el("div", "slider pslider"), tr = el("div", "slides");
               imgs.forEach(x => {
-                const sd = el("div", "slide"), im = document.createElement("img");
-                im.loading = "lazy"; im.alt = x.caption || p.title; im.dataset.cap = x.caption || "";
+                const sd = el("div", "slide"), im = document.createElement("img"), cp = el("div", "cap");
+                im.loading = "lazy"; if (x.fit_contain) im.classList.add("fit");
                 im.src = origin + "/storage/v1/object/public/site-images/" + encodeURIComponent(x.image_path);
-                sd.appendChild(im);
-                if (x.caption) sd.appendChild(el("div", "cap", x.caption));
-                tr.appendChild(sd);
+                sd.append(im, cp); tr.appendChild(sd); view.caps.push({ x, cp, im });
               });
               const pv = el("button", "s-btn prev", "‹"), nx = el("button", "s-btn next", "›");
               pv.type = nx.type = "button"; pv.setAttribute("aria-label", "Précédente"); nx.setAttribute("aria-label", "Suivante");
@@ -164,22 +180,21 @@ document.addEventListener("DOMContentLoaded", () => {
               c.appendChild(sl);
             }
             const w = el("div", "post-in");
-            const b = el("p", "post-body", p.body);
-            w.append(el("span", "tag", new Date(p.created_at).toLocaleDateString(lang === "ar" ? "ar" : lang)), el("h3", null, p.title), b);
+            w.append(view.dateEl, view.titleEl, view.bodyEl);
             if (p.body.length > 220) {
-              b.classList.add("clamp");
+              view.bodyEl.classList.add("clamp");
               const m = el("button", "mini", "Lire la suite"); m.type = "button"; m.dataset.i18n = "readMore";
               m.addEventListener("click", () => {
-                const o = b.classList.toggle("clamp"); m.dataset.i18n = o ? "readMore" : "readLess";
+                const o = view.bodyEl.classList.toggle("clamp"); m.dataset.i18n = o ? "readMore" : "readLess";
                 const dict = T[window.CPRITLanguage.get()] || {}; m.textContent = dict[m.dataset.i18n] || (o ? "Lire la suite" : "Réduire");
               });
               w.appendChild(m);
             }
-            c.appendChild(w); pg.appendChild(c);
+            c.appendChild(w); pg.appendChild(c); postsView.push(view);
             if (imgs.length) makeSlider(c.querySelector(".pslider"), 5000);
           });
           document.getElementById("posts").hidden = false;
-          try { setLanguage(window.CPRITLanguage.get()); } catch (e) {}
+          try { setLanguage(window.CPRITLanguage.get()); } catch (e) { localizePosts(); }
         }).catch(() => {});
     } catch (e) { console.warn("Publications :", e); }
   }
@@ -209,4 +224,3 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("languageSelect").addEventListener("change", e => setLanguage(e.target.value));
   } catch (err) { console.warn("Langue :", err); }
 });
-
