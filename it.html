@@ -2,7 +2,7 @@
 <html lang="fr"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
 <title>Espace IT | CPRIT</title>
-<link rel="stylesheet" href="styles.css?v=12">
+<link rel="stylesheet" href="styles.css?v=14">
 <style>
 body{background:var(--bg)}.wrap{max-width:900px;margin:26px auto;padding:0 4%}
 .box{background:#fff;border:1px solid var(--border);border-radius:12px;padding:22px;box-shadow:0 7px 24px rgba(6,75,53,.06);margin-bottom:18px}
@@ -16,7 +16,7 @@ textarea{min-height:170px;resize:vertical}label{font-weight:700;font-size:14px;c
 .post .t{flex:1;min-width:0}.post .t b{display:block;overflow-wrap:anywhere}.post small{color:var(--muted)}
 .mini{border:1px solid var(--green);background:#fff;color:var(--dark);padding:6px 12px;border-radius:16px;font-weight:700;cursor:pointer;font-size:13px}
 .mini.red{border-color:#b00020;color:#b00020}
-.pic{display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--border)}.pic img{width:90px;height:68px;object-fit:cover;border-radius:6px;flex:none}.pc{flex:1;min-width:0}.pc input{margin:0 0 6px}.pb{display:flex;gap:6px;flex-wrap:wrap}.fitl{display:flex;gap:6px;align-items:center;font-size:13px;margin:0 0 6px}.fitl input{width:auto;margin:0}.mini:disabled{opacity:.4;cursor:default}.tabs{display:flex;gap:8px;margin:6px 0 10px}.tab{border:1px solid var(--green);background:#fff;color:var(--dark);padding:7px 16px;border-radius:18px;font-weight:700;cursor:pointer}.tab.on{background:var(--green);color:#fff}
+.pic{display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--border)}.pic img{width:90px;height:68px;object-fit:cover;border-radius:6px;flex:none}.pc{flex:1;min-width:0}.pc input{margin:0 0 6px}.pb{display:flex;gap:6px;flex-wrap:wrap}.fitl{display:flex;gap:6px;align-items:center;font-size:13px;margin:0 0 6px}.fitl input{width:auto;margin:0}.mini:disabled{opacity:.4;cursor:default}#auto{display:block;margin:0 0 12px;font-size:13px;padding:8px 14px}.tabs{display:flex;gap:8px;margin:6px 0 10px}.tab{border:1px solid var(--green);background:#fff;color:var(--dark);padding:7px 16px;border-radius:18px;font-weight:700;cursor:pointer}.tab.on{background:var(--green);color:#fff}
 .pw{display:flex;align-items:center;box-sizing:border-box;width:100%;background:#fff;border:1px solid #C9DCD0;border-radius:8px;transition:border-color .2s,box-shadow .2s}
 .pw:focus-within{border-color:#087A4B;box-shadow:0 0 0 3px rgba(8,122,75,.15)}
 .pw input{flex:1 1 auto;min-width:0;width:auto!important;margin:0!important;border:0!important;background:transparent!important;box-shadow:none!important;outline:none!important}
@@ -180,6 +180,23 @@ async function load(){
     row.append(im, t, ed, tog, del); L.append(row);
   });
 }
+async function explainTranslateError(e){
+  try {
+    if (e && e.name === "FunctionsHttpError" && e.context) {
+      const st = e.context.status; let b = {}; try { b = await e.context.json(); } catch (_) {}
+      if (st === 404) return "La fonction « translate » est introuvable dans Supabase (nom exact ou déploiement).";
+      if (st === 401) return "Session expirée : déconnectez-vous puis reconnectez-vous à l'espace IT.";
+      if (b.error === "forbidden") return "Ce compte n'a pas le droit d'utiliser la traduction (IT ou DG requis).";
+      if (b.error === "not configured") return "Le secret GEMINI_API_KEY est introuvable dans Supabase (nom exact ?).";
+      if (b.error === "ai failed") return "Gemini a refusé la demande (clé, quota ou nom du modèle). " + String(b.detail || "").slice(0, 180);
+      if (b.error === "bad input") return "Texte trop long pour la traduction automatique.";
+      return "Erreur dans la fonction translate (code " + st + "). " + String(b.detail || "").slice(0, 180);
+    }
+    if (e && e.name === "FunctionsRelayError") return "La fonction « translate » n'est pas joignable : est-elle déployée ?";
+    if (e && e.name === "FunctionsFetchError") return "Connexion impossible avec la fonction translate (réseau).";
+  } catch (_) {}
+  return "La traduction automatique n'est pas disponible. Écrivez les versions English et العربية à la main.";
+}
 $("auto").onclick = async () => {
   saveCur(); const msg = $("msg"), fr = tr.fr;
   msg.className = "err"; msg.textContent = "";
@@ -193,7 +210,7 @@ $("auto").onclick = async () => {
       pics.forEach((p, k) => { p.cap[l] = (data[l].captions || [])[k] || ""; });
     }
     refresh(); msg.className = "ok"; msg.textContent = "Traduction ajoutée dans les onglets English et العربية. Relisez-la avant de publier, surtout l'arabe.";
-  } catch (e) { console.error(e); msg.className = "err"; msg.textContent = "La traduction automatique n'est pas disponible. Écrivez les versions English et العربية à la main."; }
+  } catch (e) { console.error(e); msg.className = "err"; msg.textContent = await explainTranslateError(e); }
   $("auto").disabled = false;
 };
 $("cancel").onclick = stopEdit;

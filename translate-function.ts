@@ -47,11 +47,11 @@ Deno.serve(async (req) => {
         generationConfig: { responseMimeType: "application/json", temperature: 0.2 },
       }),
     });
-    if (!r.ok) return json({ error: "ai failed" }, 502);
+    if (!r.ok) return json({ error: "ai failed", detail: (await r.text()).slice(0, 300) }, 502);
     const g = await r.json();
     const text = g?.candidates?.[0]?.content?.parts?.[0]?.text ?? "";
     return json(JSON.parse(text));
-  } catch (_) {
-    return json({ error: "failed" }, 500);
+  } catch (err) {
+    return json({ error: "failed", detail: String(err).slice(0, 200) }, 500);
   }
 });
